@@ -1,0 +1,249 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil akun Guru BK atau Wali Kelas yang terautentikasi melalui Google Sign-In.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID pengguna Firebase Auth."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Nama tampilan guru."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254,
+          "description": "Alamat email Google terverifikasi."
+        },
+        "photoURL": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 512,
+          "description": "URL foto profil Google atau string kosong."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembuatan dokumen di server."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembaruan dokumen terakhir di server."
+        }
+      },
+      "required": ["uid", "displayName", "email", "photoURL", "createdAt", "updatedAt"]
+    },
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Profil karakter siswa SD berbasis Human Design dan Destiny Matrix milik Guru BK.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "ID unik dokumen siswa."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID Guru BK pemilik arsip siswa."
+        },
+        "nama": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Nama lengkap siswa SD."
+        },
+        "kelas": {
+          "type": "string",
+          "enum": [
+            "Kelas 1 SD",
+            "Kelas 2 SD",
+            "Kelas 3 SD",
+            "Kelas 4 SD",
+            "Kelas 5 SD",
+            "Kelas 6 SD"
+          ],
+          "description": "Tingkat kelas Sekolah Dasar."
+        },
+        "gender": {
+          "type": "string",
+          "enum": ["Perempuan", "Laki-laki"],
+          "description": "Jenis kelamin siswa."
+        },
+        "tgl": {
+          "type": "integer",
+          "description": "Tanggal lahir (1-31)."
+        },
+        "bln": {
+          "type": "integer",
+          "description": "Bulan lahir (1-12)."
+        },
+        "thn": {
+          "type": "integer",
+          "description": "Tahun lahir siswa."
+        },
+        "usia": {
+          "type": "integer",
+          "description": "Perkiraan usia siswa dalam tahun."
+        },
+        "jamLahir": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^[0-2][0-9]:[0-5][0-9]$",
+          "description": "Jam lahir format HH:MM."
+        },
+        "isJamDefault": {
+          "type": "boolean",
+          "description": "Menandakan apakah jam lahir menggunakan nilai bawaan 12:00."
+        },
+        "observasiAwal": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1000,
+          "description": "Catatan observasi awal guru di kelas."
+        },
+        "kodeProfil": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Ringkasan kode profil Human Design & Destiny Matrix."
+        },
+        "hd": {
+          "type": "object",
+          "description": "Data hasil pemetaan Human Design siswa."
+        },
+        "matrix": {
+          "type": "object",
+          "description": "Data 11 simpul angka energi Destiny Matrix siswa."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat profil siswa dibuat."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat profil siswa diperbarui."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "nama",
+        "kelas",
+        "gender",
+        "tgl",
+        "bln",
+        "thn",
+        "usia",
+        "jamLahir",
+        "isJamDefault",
+        "observasiAwal",
+        "kodeProfil",
+        "hd",
+        "matrix",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "JournalEntry": {
+      "title": "JournalEntry",
+      "description": "Catatan observasi dan sesi konseling BK untuk satu siswa.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "ID unik entri jurnal konseling."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID Guru BK pemilik catatan."
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "ID siswa pemilik catatan jurnal."
+        },
+        "tanggal": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "Tanggal observasi format YYYY-MM-DD."
+        },
+        "topik": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Topik sesi konseling atau perilaku siswa."
+        },
+        "isi": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "Uraian observasi dan rencana tindak lanjut."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat catatan dibuat."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat catatan diperbarui."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "studentId",
+        "tanggal",
+        "topik",
+        "isi",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Dokumen profil privat Guru BK / Wali Kelas (diisolasi per UID)."
+    },
+    "/users/{userId}/students/{studentId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Arsip profil karakter Human Design & Destiny Matrix siswa milik guru."
+    },
+    "/users/{userId}/students/{studentId}/journals/{journalId}": {
+      "schema": { "$ref": "#/entities/JournalEntry" },
+      "description": "Subkoleksi catatan observasi dan konseling BK per siswa."
+    }
+  }
+}

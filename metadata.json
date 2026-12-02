@@ -1,0 +1,8 @@
+{
+  "name": "BK Pintar SD — Human Design & Destiny Matrix",
+  "description": "Aplikasi pemetaan karakter, gaya belajar, potensi emosional, dan jurnal konseling siswa Sekolah Dasar (Kelas 1–6) berbasis Human Design dan Destiny Matrix.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

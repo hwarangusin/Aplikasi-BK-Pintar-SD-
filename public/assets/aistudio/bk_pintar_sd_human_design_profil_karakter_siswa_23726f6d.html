@@ -1,0 +1,2318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BK Pintar SD — Human Design, Destiny Matrix &amp; Profil Karakter Siswa</title>
+  <!-- Memuat Tailwind CSS untuk tata letak responsif dan komponen modern -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Memuat Google Fonts: Inter & Plus Jakarta Sans untuk keterbacaan ramah pendidikan -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            edu: {
+              bg: '#F8FAFC',
+              cream: '#FDFBF7',
+              card: '#FFFFFF',
+              ink: '#1E293B',
+              muted: '#64748B',
+              primary: '#0F766E',
+              primaryDark: '#115E59',
+              primaryLight: '#F0FDFA',
+              indigo: '#4338CA',
+              indigoLight: '#EEF2FF',
+              accent: '#D97706',
+              accentLight: '#FFFBEB',
+              border: '#E2E8F0',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F7F8FA;
+      color: #1E293B;
+    }
+
+    .card-shadow {
+      box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.06), 0 1px 3px 0 rgba(15, 23, 42, 0.04);
+    }
+
+    .matrix-node {
+      cursor: pointer;
+      transition: transform 0.18s ease, filter 0.18s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .matrix-node:hover {
+      transform: scale(1.1);
+      filter: drop-shadow(0 4px 8px rgba(15, 118, 110, 0.25));
+    }
+
+    .matrix-node-active {
+      transform: scale(1.12);
+      filter: drop-shadow(0 0 10px rgba(67, 56, 202, 0.45));
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background-color: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      .print-break-inside-avoid {
+        break-inside: avoid;
+      }
+      .shadow-sm, .card-shadow {
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+      }
+      .tab-panel-print-show {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-teal-100 selection:text-teal-900">
+
+  <!-- ==================== HEADER APLIKASI ==================== -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Logo SVG Ramah Anak & Pendidikan -->
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-teal-600 via-emerald-600 to-indigo-600 flex items-center justify-center text-white shadow-sm shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2l7 4v8l-7 8-7-8V6l7-4z" />
+            <circle cx="12" cy="11" r="2.5" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="font-display text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+              BK Pintar SD
+            </h1>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200">
+              Human Design &amp; Destiny Matrix
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500">
+            Pemetaan Karakter, Potensi Belajar &amp; Pendampingan Emosional Siswa Sekolah Dasar (Kelas 1–6)
+          </p>
+        </div>
+      </div>
+
+      <!-- Tombol Navigasi Cepat -->
+      <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+        <button
+          type="button"
+          onclick="scrollToSection('daftar-siswa-section')"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition flex items-center gap-1.5"
+        >
+          <span>Arsip Siswa</span>
+          <span id="badge-jumlah-siswa" class="px-2 py-0.5 text-xs font-bold rounded-full bg-teal-700 text-white">0</span>
+        </button>
+        <button
+          type="button"
+          onclick="resetFormSiswa()"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-teal-700 hover:bg-teal-800 text-white transition shadow-sm"
+        >
+          + Siswa Baru
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== KONTEN UTAMA ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Banner Etika Penggunaan Pedagogis -->
+    <section aria-label="Etika Penggunaan" class="bg-amber-50/90 border border-amber-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row gap-3.5 items-start">
+      <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <div class="text-xs sm:text-sm text-amber-950 leading-relaxed">
+        <p class="font-semibold text-amber-900 mb-0.5">Prinsip Etika Konseling &amp; Pendampingan Anak SD</p>
+        <p>
+          Pemetaan <strong>Human Design</strong> dan <strong>Destiny Matrix (Matriks Takdir 22 Energi)</strong> ini dirancang sebagai <strong>kompas refleksi dan empati pedagogis</strong> bagi Guru BK &amp; Wali Kelas untuk memahami keunikan gaya belajar, ritme energi, serta kebutuhan emosi anak. Hasil analisis <strong>bukan label kaku, ramalan nasib, maupun diagnosis klinis/psikologis</strong>, melainkan mitra observasi harian di kelas.
+        </p>
+      </div>
+    </section>
+
+    <!-- Grid Utama: Form Input di Kiri (5 kolom), Dasbor Analisis di Kanan (7 kolom) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- ==================== KOLOM KIRI: FORM INPUT SISWA ==================== -->
+      <section class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 card-shadow p-5 sm:p-6 no-print">
+        <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+          <div>
+            <h2 class="font-display text-lg font-bold text-slate-900">Data &amp; Kelahiran Siswa</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Lengkapi identitas siswa untuk menghitung Human Design &amp; Destiny Matrix</p>
+          </div>
+          <button
+            type="button"
+            onclick="isiContohSiswa()"
+            class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition shrink-0"
+          >
+            Contoh Data Siswa
+          </button>
+        </div>
+
+        <form id="form-profil-siswa" onsubmit="handleGenerateProfil(event)" class="space-y-4">
+          <input type="hidden" id="edit-siswa-id" value="" />
+
+          <!-- Nama Lengkap Siswa -->
+          <div>
+            <label for="nama-siswa" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              Nama Lengkap Siswa <span class="text-rose-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="nama-siswa"
+              required
+              placeholder="Contoh: Aisyah Putri Maharani"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 outline-none text-sm text-slate-900 placeholder:text-slate-400 transition"
+            />
+          </div>
+
+          <!-- Kelas SD & Jenis Kelamin -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="kelas-siswa" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Kelas SD <span class="text-rose-500">*</span>
+              </label>
+              <select
+                id="kelas-siswa"
+                required
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 outline-none text-sm text-slate-900 bg-white transition"
+              >
+                <option value="" disabled selected>Pilih kelas...</option>
+                <option value="Kelas 1 SD">Kelas 1 SD</option>
+                <option value="Kelas 2 SD">Kelas 2 SD</option>
+                <option value="Kelas 3 SD">Kelas 3 SD</option>
+                <option value="Kelas 4 SD">Kelas 4 SD</option>
+                <option value="Kelas 5 SD">Kelas 5 SD</option>
+                <option value="Kelas 6 SD">Kelas 6 SD</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="gender-siswa" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Jenis Kelamin <span class="text-rose-500">*</span>
+              </label>
+              <select
+                id="gender-siswa"
+                required
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 outline-none text-sm text-slate-900 bg-white transition"
+              >
+                <option value="Perempuan">Perempuan</option>
+                <option value="Laki-laki">Laki-laki</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Tanggal, Bulan, Tahun Lahir -->
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+              Tanggal, Bulan &amp; Tahun Lahir <span class="text-rose-500">*</span>
+            </label>
+            <div class="grid grid-cols-3 gap-2.5">
+              <div>
+                <label for="tgl-lahir" class="sr-only">Tanggal Lahir</label>
+                <select
+                  id="tgl-lahir"
+                  required
+                  class="w-full px-2.5 py-2.5 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 outline-none text-sm text-slate-900 bg-white transition"
+                >
+                  <option value="" disabled selected>Tgl</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="bln-lahir" class="sr-only">Bulan Lahir</label>
+                <select
+                  id="bln-lahir"
+                  required
+                  class="w-full px-2.5 py-2.5 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 outline-none text-sm text-slate-900 bg-white transition"
+                >
+                  <option value="" disabled selected>Bulan</option>
+                  <option value="1">Januari</option>
+                  <option value="2">Februari</option>
+                  <option value="3">Maret</option>
+                  <option value="4">April</option>
+                  <option value="5">Mei</option>
+                  <option value="6">Juni</option>
+                  <option value="7">Juli</option>
+                  <option value="8">Agustus</option>
+                  <option value="9">September</option>
+                  <option value="10">Oktober</option>
+                  <option value="11">November</option>
+                  <option value="12">Desember</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="thn-lahir" class="sr-only">Tahun Lahir</label>
+                <select
+                  id="thn-lahir"
+                  required
+                  class="w-full px-2.5 py-2.5 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 outline-none text-sm text-slate-900 bg-white transition"
+                >
+                  <option value="" disabled selected>Tahun</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Opsional Jam Lahir -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="jam-lahir" class="block text-sm font-semibold text-slate-700">
+                Jam Lahir <span class="text-xs font-normal text-slate-400">(Opsional)</span>
+              </label>
+              <span class="text-xs text-teal-700 font-medium">Default: 12:00</span>
+            </div>
+            <input
+              type="time"
+              id="jam-lahir"
+              value="12:00"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 outline-none text-sm text-slate-900 transition"
+            />
+            <p class="mt-1.5 text-xs text-slate-500 leading-relaxed">
+              Mengisi jam lahir yang akurat membantu ketajaman profil Human Design; jika belum diketahui, nilai bawaan <strong>12:00</strong> tetap memetakan Destiny Matrix &amp; karakter inti anak dengan konsisten.
+            </p>
+          </div>
+
+          <!-- Catatan Observasi Awal Guru (Opsional) -->
+          <div>
+            <label for="observasi-awal" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              Catatan Observasi Awal Guru <span class="text-xs font-normal text-slate-400">(Opsional)</span>
+            </label>
+            <textarea
+              id="observasi-awal"
+              rows="2"
+              placeholder="Contoh: Anak tampak pendiam saat pelajaran berhitung, namun sangat aktif bercerita saat menggambar..."
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 outline-none text-sm text-slate-900 placeholder:text-slate-400 transition"
+            ></textarea>
+          </div>
+
+          <!-- Pesan Error Validasi Inline -->
+          <div id="form-error-box" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium"></div>
+
+          <!-- Tombol Aksi Utama -->
+          <div class="pt-1 flex flex-col sm:flex-row gap-2.5">
+            <button
+              type="submit"
+              class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-teal-700 to-emerald-700 hover:from-teal-800 hover:to-emerald-800 active:scale-[0.99] text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+              </svg>
+              <span id="submit-btn-text">Analisis Karakter &amp; Matriks</span>
+            </button>
+            <button
+              type="button"
+              onclick="resetFormSiswa()"
+              class="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition"
+            >
+              Bersihkan
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ==================== KOLOM KANAN: DASBOR HASIL ANALISIS TERPADU ==================== -->
+      <section id="hasil-profil-section" class="lg:col-span-7 space-y-5">
+
+        <!-- State Kosong / Awal -->
+        <div id="empty-result-card" class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 sm:p-10 text-center card-shadow">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-50 to-indigo-50 text-teal-700 flex items-center justify-center mx-auto mb-4 border border-teal-100">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v10l-7 4-7-4V7l7-4z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v10M7 12h10" />
+            </svg>
+          </div>
+          <h3 class="font-display text-lg font-bold text-slate-900">Siap Memetakan Karakter &amp; Matriks Potensi Siswa</h3>
+          <p class="text-sm text-slate-500 max-w-md mx-auto mt-1.5 leading-relaxed">
+            Isi data kelahiran siswa di panel kiri dan klik <strong>Analisis Karakter &amp; Matriks</strong>, atau tekan <strong>Contoh Data Siswa</strong> untuk melihat simulasi lengkap Human Design &amp; Destiny Matrix anak SD.
+          </p>
+        </div>
+
+        <!-- Kontainer Hasil Analisis Dinamis -->
+        <div id="result-content-wrapper" class="hidden space-y-5">
+
+          <!-- 1. Kartu Header Identitas & Ringkasan Eksekutif Watak Siswa -->
+          <div class="bg-white rounded-2xl border border-slate-200 card-shadow p-5 sm:p-6 print-break-inside-avoid">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-slate-100">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap mb-1.5">
+                  <span id="out-kelas" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700"></span>
+                  <span id="out-gender" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700"></span>
+                  <span id="out-usia" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700"></span>
+                  <span id="out-kode-profil" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800"></span>
+                </div>
+                <h2 id="out-nama" class="font-display text-2xl font-extrabold text-slate-900"></h2>
+                <p id="out-ttl-info" class="text-xs sm:text-sm text-slate-500 mt-0.5"></p>
+              </div>
+
+              <!-- Tombol Aksi Cetak & Salin -->
+              <div class="flex flex-wrap items-center gap-2 no-print shrink-0">
+                <button
+                  type="button"
+                  onclick="salinLaporanLengkap()"
+                  class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition flex items-center gap-1.5"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                  <span>Salin Ringkasan</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="window.print()"
+                  class="px-3 py-2 rounded-xl text-xs font-semibold bg-teal-700 hover:bg-teal-800 text-white transition flex items-center gap-1.5"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                  </svg>
+                  <span>Cetak Laporan BK</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Toast Status Salin -->
+            <div id="copy-feedback" class="hidden mt-3 px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold"></div>
+
+            <!-- Ringkasan Eksekutif Sinergi Human Design + Destiny Matrix -->
+            <div class="mt-4 p-4 rounded-2xl bg-gradient-to-br from-teal-50/80 via-white to-indigo-50/70 border border-teal-100">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="w-2 h-2 rounded-full bg-teal-600"></span>
+                <h3 class="font-display text-xs font-bold uppercase tracking-wider text-teal-800">
+                  Ringkasan Eksekutif Watak Siswa (Sinergi Human Design &amp; Destiny Matrix)
+                </h3>
+              </div>
+              <p id="out-ringkasan-eksekutif" class="text-sm text-slate-800 leading-relaxed"></p>
+              <div id="out-observasi-awal-box" class="hidden mt-3 pt-2.5 border-t border-teal-100/80 text-xs text-slate-600">
+                <span class="font-semibold text-slate-700">Catatan Observasi Awal Guru:</span>
+                <span id="out-observasi-awal-text"></span>
+              </div>
+            </div>
+
+            <!-- Navigasi Tab Terstruktur -->
+            <div class="mt-5 flex flex-wrap gap-1.5 border-b border-slate-200 pb-3 no-print" role="tablist">
+              <button
+                type="button"
+                id="tab-btn-semua"
+                onclick="pilihTabDasbor('semua')"
+                class="tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-teal-700 text-white transition"
+              >
+                Tampilan Terpadu
+              </button>
+              <button
+                type="button"
+                id="tab-btn-hd"
+                onclick="pilihTabDasbor('hd')"
+                class="tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition"
+              >
+                Human Design
+              </button>
+              <button
+                type="button"
+                id="tab-btn-matrix"
+                onclick="pilihTabDasbor('matrix')"
+                class="tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition"
+              >
+                Destiny Matrix (Oktagram)
+              </button>
+              <button
+                type="button"
+                id="tab-btn-pedagogi"
+                onclick="pilihTabDasbor('pedagogi')"
+                class="tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition"
+              >
+                Strategi Guru &amp; Ortu
+              </button>
+              <button
+                type="button"
+                id="tab-btn-jurnal"
+                onclick="pilihTabDasbor('jurnal')"
+                class="tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition"
+              >
+                Jurnal Konseling BK
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. MODUL KARTU HUMAN DESIGN ANAK SD -->
+          <div id="panel-hd" class="tab-panel-print-show bg-white rounded-2xl border border-slate-200 card-shadow p-5 sm:p-6 print-break-inside-avoid space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Pilar 1 • Peta Ritme Energi</span>
+                <h3 class="font-display text-lg font-bold text-slate-900">Profil Human Design Anak SD</h3>
+              </div>
+              <span id="out-hd-badge-profil" class="text-xs font-bold px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200"></span>
+            </div>
+
+            <!-- 4 Kartu Utama Human Design -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              <!-- Tipe Energi -->
+              <div class="p-4 rounded-2xl bg-teal-50/70 border border-teal-100">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Tipe Energi Utama</p>
+                <h4 id="out-hd-tipe" class="font-display text-base font-bold text-slate-900 mt-0.5"></h4>
+                <p id="out-hd-tipe-desc" class="text-xs text-slate-600 mt-1.5 leading-relaxed"></p>
+              </div>
+
+              <!-- Strategi Belajar & Bersosialisasi -->
+              <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-100">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-sky-700">Strategi Belajar &amp; Bersosialisasi</p>
+                <h4 id="out-hd-strategi" class="font-display text-base font-bold text-slate-900 mt-0.5"></h4>
+                <p id="out-hd-strategi-desc" class="text-xs text-slate-600 mt-1.5 leading-relaxed"></p>
+              </div>
+
+              <!-- Otoritas Batin -->
+              <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-100">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-amber-800">Otoritas Batin (Cara Mengambil Keputusan)</p>
+                <h4 id="out-hd-otoritas" class="font-display text-base font-bold text-slate-900 mt-0.5"></h4>
+                <p id="out-hd-otoritas-desc" class="text-xs text-slate-600 mt-1.5 leading-relaxed"></p>
+              </div>
+
+              <!-- Profil Peran Belajar -->
+              <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Profil Peran Belajar di Kelas</p>
+                <h4 id="out-hd-profil-peran" class="font-display text-base font-bold text-slate-900 mt-0.5"></h4>
+                <p id="out-hd-profil-desc" class="text-xs text-slate-600 mt-1.5 leading-relaxed"></p>
+              </div>
+            </div>
+
+            <!-- Status 5 Pusat Energi Utama -->
+            <div class="pt-2">
+              <p class="text-xs font-bold text-slate-700 mb-2.5">Status 5 Pusat Energi Utama (Terdefinisi = Stabil Alami • Terbuka = Peka &amp; Fleksibel):</p>
+              <div id="out-hd-centers-grid" class="grid grid-cols-1 sm:grid-cols-5 gap-2"></div>
+            </div>
+          </div>
+
+          <!-- 3. MODUL DESTINY MATRIX (MATRIKS TAKDIR & OKTAGRAM SVG INTERAKTIF) -->
+          <div id="panel-matrix" class="tab-panel-print-show bg-white rounded-2xl border border-slate-200 card-shadow p-5 sm:p-6 print-break-inside-avoid space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Pilar 2 • Peta Potensi 22 Energi Utama</span>
+                <h3 class="font-display text-lg font-bold text-slate-900">Destiny Matrix (Matriks Potensi Anak SD)</h3>
+              </div>
+              <span class="text-xs font-medium text-slate-500">Klik simpul angka pada diagram untuk menyorot maknanya</span>
+            </div>
+
+            <!-- Diagram Oktagram SVG + Kartu Sorotan Interaktif -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center bg-slate-50/80 rounded-2xl p-4 border border-slate-200/80">
+              <!-- SVG Oktagram Bintang 8 Sudut -->
+              <div class="md:col-span-6 flex flex-col items-center">
+                <svg id="destiny-matrix-svg" viewBox="0 0 340 340" class="w-full max-w-[310px] h-auto select-none" role="img" aria-label="Diagram Oktagram Destiny Matrix Siswa">
+                  <defs>
+                    <linearGradient id="grad-square-teal" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#0F766E" stop-opacity="0.22" />
+                      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0.16" />
+                    </linearGradient>
+                    <linearGradient id="grad-diamond-indigo" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#4338CA" stop-opacity="0.22" />
+                      <stop offset="100%" stop-color="#D97706" stop-opacity="0.16" />
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Lingkaran luar panduan -->
+                  <circle cx="170" cy="170" r="132" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4" />
+
+                  <!-- Persegi Diagonal (Sudut Arah Mata Angin: Top, Right, Bottom, Left) -->
+                  <polygon points="170,38 302,170 170,302 38,170" fill="url(#grad-diamond-indigo)" stroke="#4338CA" stroke-width="2" />
+
+                  <!-- Persegi Lurus (Sudut Diagonal: TL, TR, BR, BL) -->
+                  <polygon points="77,77 263,77 263,263 77,263" fill="url(#grad-square-teal)" stroke="#0F766E" stroke-width="2" />
+
+                  <!-- Garis Sumbu Horisontal, Vertikal & Silang -->
+                  <line x1="38" y1="170" x2="302" y2="170" stroke="#94A3B8" stroke-width="1.4" />
+                  <line x1="170" y1="38" x2="170" y2="302" stroke="#94A3B8" stroke-width="1.4" />
+                  <line x1="77" y1="77" x2="263" y2="263" stroke="#CBD5E1" stroke-width="1.2" />
+                  <line x1="263" y1="77" x2="77" y2="263" stroke="#CBD5E1" stroke-width="1.2" />
+
+                  <!-- Label Kecil Sumbu -->
+                  <text x="170" y="15" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369A1">B • BAKAT ALAMI</text>
+                  <text x="170" y="332" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">D • FONDASI DIRI</text>
+                  <text x="14" y="150" text-anchor="start" font-size="9" font-weight="700" fill="#0F766E">A • PRIBADI</text>
+                  <text x="326" y="150" text-anchor="end" font-size="9" font-weight="700" fill="#4338CA">C • TUGAS</text>
+
+                  <!-- Simpul Sudut Diagonal Sekunder (TL, TR, BR, BL) -->
+                  <g class="matrix-node" onclick="sorotSimpulMatrix('relasi')" data-node="relasi">
+                    <circle cx="77" cy="77" r="15" fill="#FFFFFF" stroke="#0F766E" stroke-width="2" />
+                    <text id="svg-val-tl" x="77" y="81" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">0</text>
+                  </g>
+                  <g class="matrix-node" onclick="sorotSimpulMatrix('relasi')" data-node="relasi">
+                    <circle cx="263" cy="77" r="15" fill="#FFFFFF" stroke="#0F766E" stroke-width="2" />
+                    <text id="svg-val-tr" x="263" y="81" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">0</text>
+                  </g>
+                  <g class="matrix-node" onclick="sorotSimpulMatrix('relasi')" data-node="relasi">
+                    <circle cx="263" cy="263" r="15" fill="#FFFFFF" stroke="#0F766E" stroke-width="2" />
+                    <text id="svg-val-br" x="263" y="267" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">0</text>
+                  </g>
+                  <g class="matrix-node" onclick="sorotSimpulMatrix('relasi')" data-node="relasi">
+                    <circle cx="77" cy="263" r="15" fill="#FFFFFF" stroke="#0F766E" stroke-width="2" />
+                    <text id="svg-val-bl" x="77" y="267" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">0</text>
+                  </g>
+
+                  <!-- Simpul Penghubung Dalam (Harmoni Sosial & Jembatan) -->
+                  <g class="matrix-node" onclick="sorotSimpulMatrix('relasi')" data-node="relasi">
+                    <circle cx="104" cy="170" r="14" fill="#ECFDF5" stroke="#059669" stroke-width="1.8" />
+                    <text id="svg-val-inner-left" x="104" y="174" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065F46">0</text>
+                  </g>
+                  <g class="matrix-node" onclick="sorotSimpulMatrix('relasi')" data-node="relasi">
+                    <circle cx="236" cy="170" r="14" fill="#ECFDF5" stroke="#059669" stroke-width="1.8" />
+                    <text id="svg-val-relasi" x="236" y="174" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065F46">0</text>
+                  </g>
+
+                  <!-- 5 SIMPUL UTAMA DESTINY MATRIX -->
+                  <!-- Titik A: Kiri (Kepribadian Utama / Hari Lahir) -->
+                  <g id="node-kepribadian" class="matrix-node" onclick="sorotSimpulMatrix('kepribadian')">
+                    <circle cx="38" cy="170" r="21" fill="#0F766E" stroke="#FFFFFF" stroke-width="2.5" />
+                    <text id="svg-val-a" x="38" y="175" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">0</text>
+                  </g>
+
+                  <!-- Titik B: Atas (Bakat & Kecerdasan Alami / Bulan Lahir) -->
+                  <g id="node-bakat" class="matrix-node" onclick="sorotSimpulMatrix('bakat')">
+                    <circle cx="170" cy="38" r="21" fill="#0284C7" stroke="#FFFFFF" stroke-width="2.5" />
+                    <text id="svg-val-b" x="170" y="43" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">0</text>
+                  </g>
+
+                  <!-- Titik C: Kanan (Tujuan & Tugas Belajar / Tahun Lahir) -->
+                  <g id="node-tujuan" class="matrix-node" onclick="sorotSimpulMatrix('tujuan')">
+                    <circle cx="302" cy="170" r="21" fill="#4338CA" stroke="#FFFFFF" stroke-width="2.5" />
+                    <text id="svg-val-c" x="302" y="175" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">0</text>
+                  </g>
+
+                  <!-- Titik D: Bawah (Fondasi & Keseimbangan Diri) -->
+                  <g id="node-fondasi" class="matrix-node" onclick="sorotSimpulMatrix('relasi')">
+                    <circle cx="170" cy="302" r="20" fill="#D97706" stroke="#FFFFFF" stroke-width="2.5" />
+                    <text id="svg-val-d" x="170" y="307" text-anchor="middle" font-size="13.5" font-weight="800" fill="#FFFFFF">0</text>
+                  </g>
+
+                  <!-- Titik Tengah / Center Matrix (Zona Nyaman & Inti Hati) -->
+                  <g id="node-inti" class="matrix-node" onclick="sorotSimpulMatrix('inti')">
+                    <circle cx="170" cy="170" r="26" fill="#F59E0B" stroke="#FFFFFF" stroke-width="3" />
+                    <text id="svg-val-center" x="170" y="176" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF">0</text>
+                  </g>
+                </svg>
+
+                <!-- Legenda Warna Simpul -->
+                <div class="mt-2 flex flex-wrap justify-center gap-2 text-[11px] text-slate-600">
+                  <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-teal-700"></i>A: Pribadi</span>
+                  <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-sky-600"></i>B: Bakat</span>
+                  <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-indigo-700"></i>C: Tugas Belajar</span>
+                  <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-amber-500"></i>Tengah: Inti Hati</span>
+                  <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-emerald-600"></i>Harmoni Sosial</span>
+                </div>
+              </div>
+
+              <!-- Panel Sorotan Simpul Terpilih -->
+              <div class="md:col-span-6 bg-white rounded-2xl p-4 border border-slate-200 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="spotlight-badge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900">
+                    Titik Tengah • Zona Nyaman &amp; Inti Hati
+                  </span>
+                  <span id="spotlight-angka" class="font-display text-lg font-extrabold text-indigo-700">Energi #0</span>
+                </div>
+                <h4 id="spotlight-judul" class="font-display text-base font-bold text-slate-900"></h4>
+                <p id="spotlight-peran-titik" class="text-xs text-slate-500 leading-relaxed"></p>
+                <div class="p-2.5 rounded-xl bg-emerald-50/80 border border-emerald-100 text-xs text-emerald-950">
+                  <strong class="text-emerald-800">Potensi Positif (Cahaya):</strong>
+                  <span id="spotlight-cahaya"></span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-rose-50/80 border border-rose-100 text-xs text-rose-950">
+                  <strong class="text-rose-800">Area Bimbingan (Bayangan):</strong>
+                  <span id="spotlight-bayangan"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5 Kartu Rincian Energi Destiny Matrix -->
+            <div id="out-matrix-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+          </div>
+
+          <!-- 4. MODUL PEDAGOGIS: KEKUATAN, TANTANGAN, PENDEKATAN GURU & SARAN ORTU -->
+          <div id="panel-pedagogi" class="tab-panel-print-show space-y-5">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <!-- Kekuatan & Potensi Alami Siswa -->
+              <div class="bg-white rounded-2xl border border-slate-200 card-shadow p-5 print-break-inside-avoid">
+                <div class="flex items-center gap-2.5 mb-3">
+                  <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm">✓</span>
+                  <h3 class="font-display text-base font-bold text-slate-900">Kekuatan &amp; Potensi Alami Siswa</h3>
+                </div>
+                <p class="text-xs text-slate-500 mb-3">Bakat akademik, sosial, dan emosional yang menonjol saat anak merasa didukung:</p>
+                <ul id="out-kekuatan-list" class="space-y-2 text-sm text-slate-700"></ul>
+              </div>
+
+              <!-- Tantangan Perilaku & Hambatan Belajar -->
+              <div class="bg-white rounded-2xl border border-slate-200 card-shadow p-5 print-break-inside-avoid">
+                <div class="flex items-center gap-2.5 mb-3">
+                  <span class="w-8 h-8 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-sm">!</span>
+                  <h3 class="font-display text-base font-bold text-slate-900">Tantangan Perilaku &amp; Hambatan Belajar</h3>
+                </div>
+                <p class="text-xs text-slate-500 mb-3">Pemicu anak mudah rewel, bosan, menarik diri, atau sulit mempertahankan fokus:</p>
+                <ul id="out-tantangan-list" class="space-y-2 text-sm text-slate-700"></ul>
+              </div>
+            </div>
+
+            <!-- Strategi Pendekatan Guru di Kelas -->
+            <div class="bg-white rounded-2xl border border-slate-200 card-shadow p-5 sm:p-6 print-break-inside-avoid">
+              <div class="flex items-center gap-2.5 mb-3">
+                <span class="w-8 h-8 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center font-bold text-sm">BK</span>
+                <div>
+                  <h3 class="font-display text-base font-bold text-slate-900">Strategi Pendekatan Guru di Kelas</h3>
+                  <p class="text-xs text-slate-500">Langkah konkret pengelolaan kelas, metode pujian, dan pemberian tugas belajar</p>
+                </div>
+              </div>
+              <ul id="out-pendekatan-guru-list" class="space-y-2 text-sm text-slate-700"></ul>
+            </div>
+
+            <!-- Saran Pola Asuh untuk Orang Tua (Siap Kirim WA) -->
+            <div class="bg-white rounded-2xl border border-slate-200 card-shadow p-5 sm:p-6 print-break-inside-avoid">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-sm">♥</span>
+                  <div>
+                    <h3 class="font-display text-base font-bold text-slate-900">Saran Pola Asuh untuk Orang Tua</h3>
+                    <p class="text-xs text-slate-500">Panduan praktis pendampingan di rumah yang hangat &amp; siap dikirim via WhatsApp</p>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="salinPesanOrangTuaWA()"
+                  class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition flex items-center gap-1.5 shrink-0 no-print"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                  </svg>
+                  <span>Salin Pesan untuk Orang Tua</span>
+                </button>
+              </div>
+
+              <ul id="out-saran-ortu-list" class="space-y-2 text-sm text-slate-700"></ul>
+            </div>
+          </div>
+
+          <!-- 5. PANEL JURNAL OBSERVASI & KONSELING BK PER SISWA -->
+          <div id="panel-jurnal" class="tab-panel-print-show bg-white rounded-2xl border border-slate-200 card-shadow p-5 sm:p-6 print-break-inside-avoid space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-display text-base font-bold text-slate-900">Jurnal Observasi &amp; Konseling BK Siswa</h3>
+                <p class="text-xs text-slate-500">Rekam jejak sesi konseling singkat, dinamika perilaku, dan tindak lanjut pendampingan</p>
+              </div>
+              <span id="out-jurnal-count" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-100">
+                0 Catatan
+              </span>
+            </div>
+
+            <!-- Form Tambah Entri Jurnal Baru -->
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 no-print">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="jurnal-tanggal" class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Sesi / Observasi</label>
+                  <input
+                    type="date"
+                    id="jurnal-tanggal"
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 outline-none text-xs sm:text-sm bg-white"
+                  />
+                </div>
+                <div>
+                  <label for="jurnal-topik" class="block text-xs font-semibold text-slate-700 mb-1">Topik Konseling / Perilaku</label>
+                  <input
+                    type="text"
+                    id="jurnal-topik"
+                    placeholder="Contoh: Penyesuaian teman sebaya / Fokus belajar"
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 outline-none text-xs sm:text-sm bg-white"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="jurnal-isi" class="block text-xs font-semibold text-slate-700 mb-1">Catatan Observasi &amp; Tindak Lanjut</label>
+                <textarea
+                  id="jurnal-isi"
+                  rows="2"
+                  placeholder="Tuliskan hasil pengamatan perilaku anak serta kesepakatan tindak lanjut bersama wali kelas/orang tua..."
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 outline-none text-xs sm:text-sm bg-white"
+                ></textarea>
+              </div>
+
+              <div class="flex items-center justify-between gap-2">
+                <span id="jurnal-feedback" class="text-xs font-medium text-teal-700"></span>
+                <button
+                  type="button"
+                  onclick="tambahEntriJurnalBK()"
+                  class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition"
+                >
+                  + Tambah Catatan Jurnal
+                </button>
+              </div>
+            </div>
+
+            <!-- Daftar Riwayat Entri Jurnal Siswa -->
+            <div id="daftar-entri-jurnal" class="space-y-2.5"></div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== DAFTAR SISWA TERSIMPAN & FILTER KELAS ==================== -->
+    <section id="daftar-siswa-section" class="bg-white rounded-2xl border border-slate-200 card-shadow p-5 sm:p-6 no-print">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 mb-5 border-b border-slate-100">
+        <div>
+          <h2 class="font-display text-lg font-bold text-slate-900">Arsip Profil Siswa &amp; Filter Kelas</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            Cari nama siswa, saring berdasarkan Kelas 1–6 atau Tipe Human Design, buka profil lengkap, atau kelola jurnal BK
+          </p>
+        </div>
+
+        <!-- Kontrol Pencarian & Filter -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 w-full md:w-auto">
+          <input
+            type="search"
+            id="filter-cari-nama"
+            oninput="renderDaftarSiswa()"
+            placeholder="Cari nama siswa..."
+            class="px-3.5 py-2 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 outline-none text-sm text-slate-800"
+          />
+
+          <select
+            id="filter-kelas"
+            onchange="renderDaftarSiswa()"
+            class="px-3 py-2 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 outline-none text-sm text-slate-800 bg-white"
+          >
+            <option value="ALL">Semua Kelas SD (1–6)</option>
+            <option value="Kelas 1 SD">Kelas 1 SD</option>
+            <option value="Kelas 2 SD">Kelas 2 SD</option>
+            <option value="Kelas 3 SD">Kelas 3 SD</option>
+            <option value="Kelas 4 SD">Kelas 4 SD</option>
+            <option value="Kelas 5 SD">Kelas 5 SD</option>
+            <option value="Kelas 6 SD">Kelas 6 SD</option>
+          </select>
+
+          <select
+            id="filter-tipe"
+            onchange="renderDaftarSiswa()"
+            class="px-3 py-2 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 outline-none text-sm text-slate-800 bg-white"
+          >
+            <option value="ALL">Semua Tipe Human Design</option>
+            <option value="Generator">Generator</option>
+            <option value="Manifesting Generator">Manifesting Generator</option>
+            <option value="Projector">Projector</option>
+            <option value="Manifestor">Manifestor</option>
+            <option value="Reflector">Reflector</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Kontainer Kartu Siswa -->
+      <div id="daftar-siswa-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white border-t border-slate-200 py-5 mt-8 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p><strong>BK Pintar SD</strong> — Human Design, Destiny Matrix &amp; Profil Karakter Siswa Sekolah Dasar.</p>
+      <p>Tersimpan otomatis di browser (LocalStorage) • Kompas reflektif pedagogis, bukan diagnosis medis/psikologis.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== LOGIKA APLIKASI JAVASCRIPT ==================== -->
+  <script>
+    /**
+     * Kunci penyimpanan LocalStorage di browser.
+     */
+    const STORAGE_KEY = 'bk_pintar_sd_profil_siswa_v2';
+
+    /**
+     * Daftar nama bulan dalam Bahasa Indonesia.
+     */
+    const NAMA_BULAN = [
+      '', 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+
+    /**
+     * 1. BASIS PENGETAHUAN HUMAN DESIGN INDONESIA (RAMAH ANAK SD)
+     */
+    const PROFIL_ARKETIPE_SD = {
+      'Generator': {
+        labelPendek: 'Generator',
+        judulTipe: 'Generator — Penggerak Antusias',
+        deskripsiTipe: 'Memiliki energi hidup yang hangat dan tahan lama ketika melakukan kegiatan belajar yang membangkitkan rasa ingin tahunya.',
+        strategiJudul: 'Merespons Hal yang Menarik Minat',
+        strategiIsi: 'Lebih mudah fokus dan tekun saat diajak merespons pertanyaan pemantik, pilihan aktivitas, atau tugas yang terasa bermakna.',
+        kekuatan: [
+          'Daya tahan belajar sangat baik pada topik yang memantik rasa penasaran.',
+          'Mampu menghidupkan suasana kelompok belajar dengan ketekunan dan kehangatan.',
+          'Cepat terampil melalui praktik langsung dan latihan bertahap yang menyenangkan.'
+        ],
+        tantangan: [
+          'Mudah lesu atau kehilangan semangat jika dipaksa mengerjakan tugas monoton tanpa konteks.',
+          'Rentan merasa frustrasi saat diminta langsung mulai sebelum memahami tujuan aktivitas.',
+          'Terkadang terlalu tenggelam pada satu kegiatan sehingga sulit berpindah jadwal.'
+        ],
+        pendekatanGuru: [
+          'Berikan pilihan terarah ("Mau mulai dari membaca cerita dulu atau menjawab gambar?") agar anak merespons aktif.',
+          'Apresiasi ketekunan dan kesungguhan proses belajarnya, bukan sekadar kecepatan selesai.',
+          'Beri aba-aba transisi 3 menit sebelum berpindah ke mata pelajaran berikutnya.'
+        ],
+        saranOrtu: [
+          'Ajak anak bercerita tentang kegiatan sekolah yang paling membuatnya bersemangat hari ini.',
+          'Hindari memaksa belajar saat anak sudah lelah; beri jeda istirahat singkat agar energinya pulih.',
+          'Rayakan usaha kecilnya setiap kali ia tekun menyelesaikan tugas hingga tuntas.'
+        ]
+      },
+
+      'Manifesting Generator': {
+        labelPendek: 'Manifesting Generator',
+        judulTipe: 'Manifesting Generator — Penjelajah Serba Bisa',
+        deskripsiTipe: 'Memiliki energi gesit, kaya ide, dan ritme gerak cepat; sering menemukan cara kreatif dan praktis saat belajar.',
+        strategiJudul: 'Merespons Lalu Bergerak Cepat & Fleksibel',
+        strategiIsi: 'Belajar paling optimal saat diberi ruang mencoba cara sendiri, menguji ide, lalu menyempurnakan langkahnya.',
+        kekuatan: [
+          'Gesit menangkap inti instruksi dan mampu menyelesaikan langkah belajar dengan cepat.',
+          'Kreatif menemukan cara ringkas atau sudut pandang baru dalam tugas proyek.',
+          'Mudah beradaptasi saat suasana kelas dinamis atau ada tugas kolaboratif.'
+        ],
+        tantangan: [
+          'Cepat jenuh pada instruksi panjang yang berulang-ulang terlalu lambat.',
+          'Rentan terburu-buru sehingga melewatkan detail kecil pada soal atau kerapian tugas.',
+          'Bisa merasa kesal jika dipaksa mengikuti satu cara kaku tanpa ruang eksplorasi.'
+        ],
+        pendekatanGuru: [
+          'Sampaikan instruksi inti secara singkat, padat, dan bertahap agar ritme cepatnya tetap terarah.',
+          'Biasakan cek ulang ringan ("Sebelum dikumpulkan, yuk periksa 2 bagian ini bersama") tanpa menghakimi.',
+          'Salurkan energinya sebagai asisten kecil kelas, peraga proyek, atau pemimpin kelompok dinamis.'
+        ],
+        saranOrtu: [
+          'Pahami bahwa berpindah minat pada anak SD sering merupakan bagian dari proses eksplorasi alami.',
+          'Sediakan aktivitas fisik atau kreatif ringan di rumah agar energinya tersalur sehat.',
+          'Dampingi dengan nada tenang saat anak tergesa-gesa melakukan kekeliruan kecil.'
+        ]
+      },
+
+      'Projector': {
+        labelPendek: 'Projector',
+        judulTipe: 'Projector — Pengamat & Pembimbing Cilik',
+        deskripsiTipe: 'Memiliki kepekaan tinggi mengamati pola, alur, dan dinamika sekitar; energinya bekerja paling baik secara terfokus dan terukur.',
+        strategiJudul: 'Menunggu Ajakan & Pengakuan yang Tepat',
+        strategiIsi: 'Lebih percaya diri saat diajak berpartisipasi secara personal dan dihargai pemikirannya, dibanding harus berebut perhatian.',
+        kekuatan: [
+          'Jeli melihat detail hubungan pertemanan, aturan permainan, dan struktur cerita.',
+          'Mampu memberi masukan atau membantu teman dengan tepat sasaran saat diminta.',
+          'Memiliki kedalaman pemahaman saat diberi ruang fokus tanpa kebisingan berlebih.'
+        ],
+        tantangan: [
+          'Mudah lelah energi jika dituntut beraktivitas fisik tinggi terus-menerus sepanjang hari.',
+          'Bisa merasa kecil hati atau tidak terlihat bila usaha berpikirnya kurang diapresiasi.',
+          'Terkadang ragu memulai tugas sebelum mendapat kepastian atau sapaan hangat dari guru.'
+        ],
+        pendekatanGuru: [
+          'Sapa dan beri kesempatan secara personal ("Menurut pengamatanmu bagaimana bagian ini?") agar anak merasa dihargai.',
+          'Jadwalkan jeda tenang di sela kegiatan padat agar kapasitas energinya terjaga.',
+          'Libatkan dalam peran pengamat kelompok, moderator kecil, atau pendamping teman belajar.'
+        ],
+        saranOrtu: [
+          'Beri waktu istirahat tenang sepulang sekolah sebelum menanyakan banyak hal tentang pelajaran.',
+          'Puji kejelian berpikir dan kepeduliannya terhadap keluarga maupun teman.',
+          'Jaga kualitas tidur dan waktu istirahat karena anak tipe ini sensitif terhadap kelelahan.'
+        ]
+      },
+
+      'Manifestor': {
+        labelPendek: 'Manifestor',
+        judulTipe: 'Manifestor — Inisiator Berani',
+        deskripsiTipe: 'Memiliki dorongan alami untuk memulai hal baru, mengambil inisiatif langkah awal, dan mandiri dalam bertindak.',
+        strategiJudul: 'Menginformasikan Langkah Sebelum Memulai',
+        strategiIsi: 'Belajar lebih harmonis ketika diberi kepercayaan mandiri dan dibiasakan memberi tahu guru/teman sebelum memulai aksi.',
+        kekuatan: [
+          'Berani memulai kegiatan baru atau maju lebih dulu saat teman lain masih ragu.',
+          'Memiliki kemandirian kuat dan rasa ingin tahu tinggi untuk merintis ide.',
+          'Mampu menggerakkan suasana kelas saat diberi peran tanggung jawab yang jelas.'
+        ],
+        tantangan: [
+          'Mudah merasa tertekan atau melawan jika diperintah secara kaku tanpa penjelasan.',
+          'Bisa memicu salah paham dengan teman jika langsung bertindak tanpa mengabari.',
+          'Cepat merasa kesal bila langkahnya dihentikan mendadak tanpa alasan yang dipahami.'
+        ],
+        pendekatanGuru: [
+          'Jelaskan alasan aturan kelas secara singkat dan hormat agar anak memahami konteksnya.',
+          'Latih kebiasaan baik: "Sebelum mulai, kabari teman kelompok atau guru dulu ya" agar tetap selaras.',
+          'Berikan tugas merintis ide awal proyek atau membuka sesi presentasi kecil.'
+        ],
+        saranOrtu: [
+          'Gunakan kalimat ajakan kerja sama daripada perintah keras untuk menumbuhkan rasa hormat timbal balik.',
+          'Hargai keberaniannya mencoba hal baru sambil tetap menjaga kesepakatan batas aman.',
+          'Bantu anak melatih cara menyampaikan keinginannya dengan sopan kepada teman sebaya.'
+        ]
+      },
+
+      'Reflector': {
+        labelPendek: 'Reflector',
+        judulTipe: 'Reflector — Peka Lingkungan',
+        deskripsiTipe: 'Sangat peka menyerap suasana hati, kehangatan, dan iklim kelas maupun rumah di sekitarnya.',
+        strategiJudul: 'Menyelaraskan Diri dengan Suasana & Waktu',
+        strategiIsi: 'Tumbuh optimal di lingkungan kelas yang aman, ramah, dan suportif, serta diberi waktu cukup untuk menyerap materi baru.',
+        kekuatan: [
+          'Sangat peka terhadap perasaan teman, kehangatan guru, dan harmoni kelas.',
+          'Mampu melihat gambaran utuh secara unik karena menyerap beragam sudut pandang.',
+          'Menjadi cermin alami kenyamanan iklim emosional di dalam ruang kelas.'
+        ],
+        tantangan: [
+          'Mudah kewalahan atau murung jika berada di kelas yang terlalu riuh atau penuh ketegangan.',
+          'Sensitif terhadap nada suara tinggi atau teguran keras di depan teman-temannya.',
+          'Membutuhkan waktu adaptasi lebih bertahap saat menghadapi lingkungan atau aturan baru.'
+        ],
+        pendekatanGuru: [
+          'Ciptakan suasana kelas yang hangat, bebas ejekan, dan penuh apresiasi positif.',
+          'Beri waktu adaptasi saat ada perubahan posisi duduk, kelompok, atau jadwal baru.',
+          'Sampaikan masukan atau teguran secara privat dan lembut agar harga dirinya terjaga.'
+        ],
+        saranOrtu: [
+          'Jadikan rumah sebagai ruang aman yang tenang agar anak dapat memulihkan emosinya.',
+          'Ajak berbincang santai saat suasana hati anak sudah nyaman, bukan ketika sedang lelah.',
+          'Bantu anak mengenali perbedaan antara perasaannya sendiri dan suasana hati orang sekitar.'
+        ]
+      }
+    };
+
+    /**
+     * Daftar 7 Otoritas Batin Human Design (Ramah Anak SD).
+     */
+    const DAFTAR_OTORITAS_SD = [
+      {
+        nama: 'Otoritas Emosional (Gelombang Perasaan)',
+        isi: 'Perasaan anak naik-turun seperti ombak; ia mengambil keputusan paling jernih setelah suasana hatinya tenang dan tidak terburu-buru.'
+      },
+      {
+        nama: 'Otoritas Sakral (Antusiasme Spontan)',
+        isi: 'Anak merespons cepat lewat tanda antusias di tubuh dan wajahnya saat ditawari aktivitas yang sesuai minat.'
+      },
+      {
+        nama: 'Otoritas Splenik (Intuisi & Rasa Aman Seketika)',
+        isi: 'Memiliki naluri peka terhadap rasa aman dan kenyamanan di saat ini; mudah merasa nyaman atau waspada pada situasi baru.'
+      },
+      {
+        nama: 'Otoritas Ego / Hati (Kemauan & Komitmen)',
+        isi: 'Bersemangat tinggi ketika keinginannya dihargai dan dilibatkan dalam kesepakatan tujuan bersama.'
+      },
+      {
+        nama: 'Otoritas Proyeksi Diri (Jati Diri & Arah)',
+        isi: 'Menemukan kejelasan saat diajak berdialog ringan tentang apa yang ia sukai dan di mana ia merasa diterima.'
+      },
+      {
+        nama: 'Otoritas Mental (Diskusi & Lingkungan Kondusif)',
+        isi: 'Membutuhkan teman bicara yang sabar mendengarkan idenya agar pikirannya terurai dengan jernih.'
+      },
+      {
+        nama: 'Otoritas Lunar (Ritme Waktu & Suasana)',
+        isi: 'Membutuhkan waktu pengamatan yang tenang dan lingkungan yang stabil sebelum merasa yakin pada pilihan baru.'
+      }
+    ];
+
+    /**
+     * Daftar 6 Profil Peran Belajar Human Design (Ramah Anak SD).
+     */
+    const DAFTAR_PROFIL_PERAN_SD = [
+      {
+        kode: '1/3',
+        nama: '1/3 • Peneliti & Eksplorator',
+        isi: 'Suka memahami dasar aturan dengan jelas lalu belajar lewat mencoba langsung dan memperbaiki kesalahan.'
+      },
+      {
+        kode: '2/4',
+        nama: '2/4 • Bakat Alami & Sahabat',
+        isi: 'Memiliki bakat alami yang bersinar saat diberi ruang nyaman, serta mudah berkembang lewat pertemanan akrab.'
+      },
+      {
+        kode: '3/5',
+        nama: '3/5 • Penjelajah & Solutif',
+        isi: 'Belajar dari pengalaman nyata dan sering menemukan solusi praktis yang membantu teman-teman sekelas.'
+      },
+      {
+        kode: '4/6',
+        nama: '4/6 • Penggerak & Panutan',
+        isi: 'Menyukai kehangatan kelompok teman sebaya dan perlahan tumbuh menjadi teladan yang bijak di kelas.'
+      },
+      {
+        kode: '5/1',
+        nama: '5/1 • Pemecah Masalah & Fondasi',
+        isi: 'Cepat menangkap solusi praktis saat ada kendala kelompok, didukung rasa ingin tahu terhadap fakta dasar.'
+      },
+      {
+        kode: '6/2',
+        nama: '6/2 • Teladan & Mandiri',
+        isi: 'Mengamati sekitar dengan tenang, memiliki keunikan alami, dan belajar paling baik tanpa tekanan berlebihan.'
+      }
+    ];
+
+    /**
+     * 2. BASIS PENGETAHUAN DESTINY MATRIX (22 ENERGI UTAMA / ARKETIPE ANAK SD)
+     * Setiap energi 1..22 diterjemahkan ke psikologi perkembangan anak SD secara positif & edukatif.
+     */
+    const DESTINY_MATRIX_22_SD = {
+      1: {
+        nama: 'Energi #1 • Pelopor & Pencipta Ide',
+        cahaya: 'Kreatif, berani mencoba hal baru, punya inisiatif tinggi, dan cepat menangkap gagasan segar.',
+        bayangan: 'Bisa mudah bosan jika terlalu diatur, atau ragu pada kemampuan sendiri saat gagal pertama kali.',
+        gayaBelajar: 'Suka proyek eksplorasi, membuat karya orisinal, dan peran memulai diskusi.'
+      },
+      2: {
+        nama: 'Energi #2 • Pengamat Peka & Penjaga Harmoni',
+        cahaya: 'Lembut, pendengar yang baik, peka terhadap perasaan teman, dan pandai menenangkan suasana.',
+        bayangan: 'Terkadang ragu mengambil keputusan sendiri atau memendam perasaan agar tidak mengecewakan teman.',
+        gayaBelajar: 'Nyaman belajar berpasangan, membaca cerita, dan lingkungan kelas yang ramah.'
+      },
+      3: {
+        nama: 'Energi #3 • Ekspresif, Ceria & Imajinatif',
+        cahaya: 'Hangat, kaya imajinasi, senang berkarya seni/bahasa, dan mampu mencairkan suasana kelas.',
+        bayangan: 'Perhatian mudah teralihkan oleh banyak hal menarik atau terlalu sensitif terhadap kritik.',
+        gayaBelajar: 'Optimal lewat bercerita, menggambar, drama peran, dan aktivitas kreatif.'
+      },
+      4: {
+        nama: 'Energi #4 • Pembangun Teratur & Bertanggung Jawab',
+        cahaya: 'Telaten, menyukai aturan yang jelas, rapi, dapat diandalkan, dan tekun menyelesaikan tugas.',
+        bayangan: 'Bisa merasa cemas bila jadwal berubah mendadak atau terlalu kaku pada cara kerja tertentu.',
+        gayaBelajar: 'Menyukai langkah berurutan, tabel/daftar tugas jelas, dan target bertahap.'
+      },
+      5: {
+        nama: 'Energi #5 • Pembelajar Tekun & Komunikator',
+        cahaya: 'Suka bertanya, senang berbagi pengetahuan dengan teman, menghargai tradisi dan penjelasan logis.',
+        bayangan: 'Bisa berdebat keras mempertahankan pendapatnya atau merasa kesal jika merasa tidak adil.',
+        gayaBelajar: 'Suka diskusi tanya-jawab, menjelaskan kembali materi ke teman, dan membaca buku.'
+      },
+      6: {
+        nama: 'Energi #6 • Sahabat Hangat & Penjalin Kerjasama',
+        cahaya: 'Ramah, mudah berteman, peduli kekompakan kelompok, dan menyukai keindahan serta keharmonisan.',
+        bayangan: 'Mudah terpengaruh suasana pertemanan atau terlalu khawatir tidak disukai teman.',
+        gayaBelajar: 'Semangat saat kerja kelompok yang rukun dan mendapat pujian tulus dari guru.'
+      },
+      7: {
+        nama: 'Energi #7 • Penggerak Aktif & Berorientasi Tujuan',
+        cahaya: 'Enerjik, berani menghadapi tantangan, suka target jelas, dan cekatan dalam kegiatan fisik/gerak.',
+        bayangan: 'Rentan terburu-buru, mudah kesal saat tertahan, atau terlalu kompetitif saat bermain.',
+        gayaBelajar: 'Cocok dengan permainan edukatif berjenjang, kuis cepat, dan aktivitas kinestetik.'
+      },
+      8: {
+        nama: 'Energi #8 • Penjaga Keadilan & Keteraturan',
+        cahaya: 'Jujur, peka pada aturan main yang adil, logis, dan mampu melihat hubungan sebab-akibat.',
+        bayangan: 'Bisa mudah protes keras ketika melihat ketidakadilan kecil atau terlalu keras pada diri sendiri.',
+        gayaBelajar: 'Menyukai aturan kelas yang konsisten, pemecahan masalah logis, dan tugas terstruktur.'
+      },
+      9: {
+        nama: 'Energi #9 • Pemikir Mendalam & Penyelidik Teliti',
+        cahaya: 'Tenang, suka mengamati secara mendalam, mandiri dalam berpikir, dan teliti menganalisis.',
+        bayangan: 'Cenderung menarik diri saat kelas terlalu gaduh atau sungkan meminta bantuan saat kesulitan.',
+        gayaBelajar: 'Optimal saat diberi waktu membaca/berpikir tenang dan pertanyaan eksploratif.'
+      },
+      10: {
+        nama: 'Energi #10 • Penjelajah Fleksibel & Mudah Beradaptasi',
+        cahaya: 'Ceria, luwes mengikuti perubahan, mudah bergaul dengan berbagai tipe teman, dan optimis.',
+        bayangan: 'Terkadang menunda tugas sampai mendekati batas waktu atau sulit menjaga rutinitas rutin.',
+        gayaBelajar: 'Menyukai variasi metode belajar, permainan kelompok, dan suasana santai terarah.'
+      },
+      11: {
+        nama: 'Energi #11 • Daya Juang & Semangat Pantang Menyerah',
+        cahaya: 'Antusias tinggi, kuat kemauan, gigih berlatih, dan mampu menyemangati teman-temannya.',
+        bayangan: 'Energi berlebih dapat memicu sikap tergesa-gesa atau mudah frustrasi saat lelah.',
+        gayaBelajar: 'Membutuhkan penyaluran energi aktif, proyek praktik, dan apresiasi atas ketangguhannya.'
+      },
+      12: {
+        nama: 'Energi #12 • Empatik, Kreatif & Sudut Pandang Unik',
+        cahaya: 'Sangat peduli dan suka menolong teman, punya imajinasi unik di luar kebiasaan.',
+        bayangan: 'Terkadang sulit berkata tidak pada teman atau butuh waktu lebih lama memproses perubahan.',
+        gayaBelajar: 'Suka proyek seni kreatif, kegiatan berbagi/peduli sosial, dan bimbingan bertahap.'
+      },
+      13: {
+        nama: 'Energi #13 • Pembaru Tangkas & Cepat Bertransformasi',
+        cahaya: 'Cepat belajar hal baru, berani memperbaiki kesalahan, dan mampu bangkit dari kesulitan.',
+        bayangan: 'Mudah bosan pada rutinitas berulang dan terkadang meninggalkan tugas lama demi hal baru.',
+        gayaBelajar: 'Cocok dengan tantangan baru bertahap dan pembelajaran berbasis eksperimen.'
+      },
+      14: {
+        nama: 'Energi #14 • Penyeimbang Sabar & Berjiwa Seni',
+        cahaya: 'Sabar, lembut, mampu memadukan beragam ide menjadi selaras, dan menyukai ketenangan.',
+        bayangan: 'Bisa merasa tertekan bila dipaksa terburu-buru atau berada di lingkungan yang penuh konflik.',
+        gayaBelajar: 'Belajar optimal dalam tempo tenang, seni/musik, dan langkah bertahap tanpa tekanan.'
+      },
+      15: {
+        nama: 'Energi #15 • Komunikator Karismatik & Cerdas Sosial',
+        cahaya: 'Ekspresif, percaya diri tampil, pandai membaca situasi sosial, dan penuh daya tarik ceria.',
+        bayangan: 'Bisa terlalu ingin mendominasi permainan atau mudah terpancing emosi saat dikritik.',
+        gayaBelajar: 'Menonjol dalam presentasi, drama, diskusi interaktif, dan peran juru bicara.'
+      },
+      16: {
+        nama: 'Energi #16 • Pembangun Ulang & Pemikir Kritis',
+        cahaya: 'Jeli melihat hal yang perlu diperbaiki, jujur, dan mampu menyusun ulang strategi dengan cerdas.',
+        bayangan: 'Sensitif terhadap kegagalan atau perubahan mendadak yang merusak rencananya.',
+        gayaBelajar: 'Suka merakit, menyusun balok/pola, eksperimen IPA, dan refleksi evaluasi diri.'
+      },
+      17: {
+        nama: 'Energi #17 • Bintang Harapan & Imajinasi Cerah',
+        cahaya: 'Optimis, punya cita-cita tinggi, kreatif mengekspresikan bakat, dan menginspirasi teman.',
+        bayangan: 'Terkadang melamun terlalu jauh atau merasa malu jika karyanya belum sempurna.',
+        gayaBelajar: 'Suka proyek portofolio karya, bercerita masa depan, dan apresiasi publik yang hangat.'
+      },
+      18: {
+        nama: 'Energi #18 • Intuisi Kuat & Daya Imajinasi Kaya',
+        cahaya: 'Sangat imajinatif, peka terhadap nuansa cerita dan emosi, serta memiliki empati mendalam.',
+        bayangan: 'Mudah merasa cemas pada hal yang belum pasti atau takut mencoba karena khawatir salah.',
+        gayaBelajar: 'Nyaman dengan cerita bergambar, metafora, dan pendampingan guru yang menenangkan.'
+      },
+      19: {
+        nama: 'Energi #19 • Matahari Hangat & Penggerak Kebersamaan',
+        cahaya: 'Ceria, terbuka, murah hati berbagi keceriaan, dan mampu merangkul banyak teman.',
+        bayangan: 'Bisa kelelahan karena ingin menyenangkan semua orang atau kecewa jika kurang diperhatikan.',
+        gayaBelajar: 'Bersinar dalam kegiatan kelas bersama, kerja tim, dan proyek sosial sekolah.'
+      },
+      20: {
+        nama: 'Energi #20 • Peka Keluarga & Pengamat Bijak',
+        cahaya: 'Sangat menyayangi keluarga/teman dekat, cepat menangkap pesan moral, dan peduli sekitar.',
+        bayangan: 'Bisa terlalu memikirkan komentar orang sekitar atau ragu melangkah tanpa dukungan orang dekat.',
+        gayaBelajar: 'Optimal lewat pembelajaran kontekstual kehidupan sehari-hari dan dukungan keluarga.'
+      },
+      21: {
+        nama: 'Energi #21 • Penjelajah Wawasan Luas & Cinta Damai',
+        cahaya: 'Berpikiran terbuka, ramah terhadap perbedaan teman, menyukai pengetahuan dunia/alam.',
+        bayangan: 'Terkadang menunda langkah awal karena melihat terlalu banyak pilihan sekaligus.',
+        gayaBelajar: 'Menyukai tema pengetahuan umum, geografi/alam, dan kerja sama lintas kelompok.'
+      },
+      22: {
+        nama: 'Energi #22 • Jiwa Merdeka, Ceria & Spontan',
+        cahaya: 'Sangat ceria, penuh rasa ingin tahu, tidak takut memulai dari nol, dan membawa kegembiraan.',
+        bayangan: 'Sulit duduk diam terlalu lama pada aturan kaku dan perlu diingatkan batas tanggung jawab.',
+        gayaBelajar: 'Belajar terbaik lewat permainan eksploratif, belajar di luar kelas, dan humor positif.'
+      }
+    };
+
+    /**
+     * State aplikasi di memori.
+     */
+    let daftarSiswa = [];
+    let siswaAktifId = null;
+    let tabAktifSaatIni = 'semua';
+    let simpulMatrixAktif = 'inti';
+
+    /**
+     * Inisialisasi dropdown tanggal dan tahun lahir saat halaman dimuat.
+     */
+    function initDropdownTanggalTahun() {
+      const tglSelect = document.getElementById('tgl-lahir');
+      const thnSelect = document.getElementById('thn-lahir');
+
+      for (let d = 1; d <= 31; d++) {
+        const opt = document.createElement('option');
+        opt.value = String(d);
+        opt.textContent = String(d);
+        tglSelect.appendChild(opt);
+      }
+
+      const tahunSekarang = new Date().getFullYear();
+      const tahunAwal = tahunSekarang - 14;
+      const tahunAkhir = tahunSekarang - 5;
+
+      for (let y = tahunAkhir; y >= tahunAwal; y--) {
+        const opt = document.createElement('option');
+        opt.value = String(y);
+        opt.textContent = String(y);
+        thnSelect.appendChild(opt);
+      }
+
+      // Set default tanggal jurnal hari ini
+      const jurnalTglInput = document.getElementById('jurnal-tanggal');
+      if (jurnalTglInput) {
+        jurnalTglInput.value = new Date().toISOString().split('T')[0];
+      }
+    }
+
+    /**
+     * Reduksi angka klasik Destiny Matrix:
+     * Jika angka > 22, jumlahkan digit-digitnya hingga berada dalam rentang 1..22.
+     */
+    function reduksiKe22(angka) {
+      let n = Math.abs(Math.floor(Number(angka) || 0));
+      if (n === 0) return 22;
+      while (n > 22) {
+        n = String(n)
+          .split('')
+          .reduce((acc, ch) => acc + Number(ch), 0);
+      }
+      return n === 0 ? 22 : n;
+    }
+
+    /**
+     * Reduksi ke satu digit (1..9) untuk pembobotan Human Design.
+     */
+    function reduksiSatuDigit(angka) {
+      let total = Math.abs(Number(angka) || 0);
+      while (total > 9) {
+        total = String(total)
+          .split('')
+          .reduce((acc, ch) => acc + Number(ch), 0);
+      }
+      return total === 0 ? 9 : total;
+    }
+
+    /**
+     * Validasi kombinasi tanggal, bulan, dan tahun (termasuk tahun kabisat).
+     */
+    function isTanggalValid(tgl, bln, thn) {
+      const dateObj = new Date(thn, bln - 1, tgl);
+      return (
+        dateObj.getFullYear() === thn &&
+        dateObj.getMonth() === bln - 1 &&
+        dateObj.getDate() === tgl
+      );
+    }
+
+    /**
+     * Menghitung perkiraan usia siswa dalam tahun.
+     */
+    function hitungUsiaTahun(tgl, bln, thn) {
+      const hariIni = new Date();
+      let usia = hariIni.getFullYear() - thn;
+      const belumUltah =
+        hariIni.getMonth() + 1 < bln ||
+        (hariIni.getMonth() + 1 === bln && hariIni.getDate() < tgl);
+      if (belumUltah) usia -= 1;
+      return Math.max(4, usia);
+    }
+
+    /**
+     * KALKULASI LENGKAP HUMAN DESIGN + DESTINY MATRIX (22 ENERGI)
+     * Deterministik dan konsisten berdasarkan tanggal, bulan, tahun, serta jam lahir.
+     */
+    function hitungAnalisisLengkapSD(tgl, bln, thn, jamLahirStr) {
+      const jamAman = jamLahirStr && /^\d{2}:\d{2}$/.test(jamLahirStr) ? jamLahirStr : '12:00';
+      const [jamBagian, menitBagian] = jamAman.split(':').map(Number);
+
+      // --- BAGIAN A: DESTINY MATRIX (SISTEM KLASIK 1-22) ---
+      // Titik A (Kepribadian Utama): Hari lahir direduksi ke 1-22
+      const titikA = reduksiKe22(tgl);
+      // Titik B (Bakat & Kecerdasan Alami): Bulan lahir (1-12)
+      const titikB = reduksiKe22(bln);
+      // Titik C (Tujuan & Tugas Belajar): Jumlah digit tahun lahir direduksi ke 1-22
+      const jumlahDigitTahun = String(thn).split('').reduce((acc, ch) => acc + Number(ch), 0);
+      const titikC = reduksiKe22(jumlahDigitTahun);
+      // Titik D (Fondasi & Keseimbangan Bawah): A + B + C direduksi ke 1-22
+      const titikD = reduksiKe22(titikA + titikB + titikC);
+      // Titik Tengah / Center Matrix (Zona Nyaman & Inti Hati): A + B + C + D direduksi ke 1-22
+      const titikTengah = reduksiKe22(titikA + titikB + titikC + titikD);
+
+      // Simpul diagonal & harmoni sosial (Garis Relasi / Keseimbangan)
+      const sudutTL = reduksiKe22(titikA + titikB);
+      const sudutTR = reduksiKe22(titikB + titikC);
+      const sudutBR = reduksiKe22(titikC + titikD);
+      const sudutBL = reduksiKe22(titikD + titikA);
+      const dalamKiri = reduksiKe22(titikA + titikTengah);
+      const titikRelasi = reduksiKe22(titikC + titikD + titikTengah);
+
+      const matrix = {
+        titikA,
+        titikB,
+        titikC,
+        titikD,
+        titikTengah,
+        titikRelasi,
+        sudutTL,
+        sudutTR,
+        sudutBR,
+        sudutBL,
+        dalamKiri
+      };
+
+      // --- BAGIAN B: HUMAN DESIGN GENERATOR DETERMINISTIK ---
+      const yDigit = reduksiSatuDigit(thn);
+      const bobotJam = reduksiSatuDigit((jamBagian || 12) + Math.floor((menitBagian || 0) / 15));
+
+      const urutanTipe = [
+        'Generator',
+        'Manifesting Generator',
+        'Projector',
+        'Manifestor',
+        'Reflector'
+      ];
+      const indeksTipe = (tgl * 3 + bln * 5 + yDigit * 7 + bobotJam) % 5;
+      const tipeKey = urutanTipe[indeksTipe];
+
+      // Otoritas Batin (selaras dengan tipe energi & siklus kelahiran)
+      let indeksOtoritas = (tgl + bln * 2 + bobotJam) % DAFTAR_OTORITAS_SD.length;
+      if (tipeKey === 'Reflector') {
+        indeksOtoritas = 6; // Otoritas Lunar
+      } else if (tipeKey === 'Generator' || tipeKey === 'Manifesting Generator') {
+        indeksOtoritas = (tgl + bobotJam) % 2 === 0 ? 1 : 0; // Sakral atau Emosional
+      }
+      const otoritasObj = DAFTAR_OTORITAS_SD[indeksOtoritas];
+
+      // Profil Peran Belajar (misal 1/3, 2/4, 3/5, 4/6, 5/1, 6/2)
+      const indeksProfilPeran = (titikA + titikB + bobotJam) % DAFTAR_PROFIL_PERAN_SD.length;
+      const profilPeranObj = DAFTAR_PROFIL_PERAN_SD[indeksProfilPeran];
+
+      // Status 5 Pusat Energi Utama
+      const isSakralAktif = tipeKey === 'Generator' || tipeKey === 'Manifesting Generator';
+      const pusatEnergi = [
+        {
+          nama: 'Sakral (Vitalitas)',
+          status: isSakralAktif ? 'Terdefinisi' : 'Terbuka',
+          ket: isSakralAktif ? 'Energi kerja stabil saat antusias' : 'Perlu jeda istirahat terukur'
+        },
+        {
+          nama: 'Emosi (Perasaan)',
+          status: (titikTengah + bln) % 2 === 0 ? 'Terdefinisi' : 'Terbuka',
+          ket: (titikTengah + bln) % 2 === 0 ? 'Punya gelombang rasa khas' : 'Sangat peka emosi sekitar'
+        },
+        {
+          nama: 'Kepala (Pikiran)',
+          status: (titikB + tgl) % 2 === 0 ? 'Terdefinisi' : 'Terbuka',
+          ket: (titikB + tgl) % 2 === 0 ? 'Fokus pada pertanyaan inti' : 'Kaya rasa ingin tahu luas'
+        },
+        {
+          nama: 'Tenggorokan (Ekspresi)',
+          status: (titikA + bobotJam) % 2 === 0 ? 'Terdefinisi' : 'Terbuka',
+          ket: (titikA + bobotJam) % 2 === 0 ? 'Gaya bicara konsisten' : 'Luwes menyesuaikan lawan bicara'
+        },
+        {
+          nama: 'Pusat Diri (G-Center)',
+          status: (titikC + titikD) % 2 === 0 ? 'Terdefinisi' : 'Terbuka',
+          ket: (titikC + titikD) % 2 === 0 ? 'Punya arah minat kuat' : 'Sangat dipengaruhi suasana kelas'
+        }
+      ];
+
+      return {
+        jamDigunakan: jamAman,
+        isJamDefault: jamAman === '12:00',
+        kodeProfil: `HD ${profilPeranObj.kode} • Matrix ${titikA}-${titikB}-${titikC} (Inti #${titikTengah})`,
+        hd: {
+          tipeKey,
+          otoritas: otoritasObj,
+          profilPeran: profilPeranObj,
+          pusatEnergi
+        },
+        matrix
+      };
+    }
+
+    /**
+     * Memuat data siswa dari LocalStorage.
+     */
+    function muatDataDariStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          daftarSiswa = [];
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        daftarSiswa = Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        console.error('Gagal membaca LocalStorage:', err);
+        daftarSiswa = [];
+      }
+    }
+
+    /**
+     * Menyimpan state daftarSiswa ke LocalStorage.
+     */
+    function simpanDataKeStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(daftarSiswa));
+        perbaruiBadgeJumlah();
+      } catch (err) {
+        console.error('Gagal menyimpan LocalStorage:', err);
+        tampilkanErrorForm('Penyimpanan browser penuh atau dibatasi.');
+      }
+    }
+
+    /**
+     * Memperbarui lencana jumlah siswa di header.
+     */
+    function perbaruiBadgeJumlah() {
+      const badge = document.getElementById('badge-jumlah-siswa');
+      if (badge) badge.textContent = String(daftarSiswa.length);
+    }
+
+    /**
+     * Menampilkan pesan validasi error pada form.
+     */
+    function tampilkanErrorForm(pesan) {
+      const box = document.getElementById('form-error-box');
+      if (!box) return;
+      if (!pesan) {
+        box.textContent = '';
+        box.classList.add('hidden');
+        return;
+      }
+      box.textContent = pesan;
+      box.classList.remove('hidden');
+    }
+
+    /**
+     * Menangani submit form untuk menganalisis & menyimpan profil siswa.
+     */
+    function handleGenerateProfil(event) {
+      event.preventDefault();
+      tampilkanErrorForm('');
+
+      const editId = document.getElementById('edit-siswa-id').value.trim();
+      const nama = document.getElementById('nama-siswa').value.trim();
+      const kelas = document.getElementById('kelas-siswa').value;
+      const gender = document.getElementById('gender-siswa').value || 'Perempuan';
+      const tgl = Number(document.getElementById('tgl-lahir').value);
+      const bln = Number(document.getElementById('bln-lahir').value);
+      const thn = Number(document.getElementById('thn-lahir').value);
+      const jamLahir = document.getElementById('jam-lahir').value || '12:00';
+      const observasiAwal = document.getElementById('observasi-awal').value.trim();
+
+      if (!nama) {
+        tampilkanErrorForm('Mohon isi nama lengkap siswa terlebih dahulu.');
+        return;
+      }
+      if (!kelas) {
+        tampilkanErrorForm('Mohon pilih kelas SD siswa.');
+        return;
+      }
+      if (!tgl || !bln || !thn || !isTanggalValid(tgl, bln, thn)) {
+        tampilkanErrorForm('Kombinasi tanggal, bulan, dan tahun lahir tidak valid. Mohon periksa kembali.');
+        return;
+      }
+
+      const hasilAnalisis = hitungAnalisisLengkapSD(tgl, bln, thn, jamLahir);
+      const usia = hitungUsiaTahun(tgl, bln, thn);
+
+      if (editId) {
+        const idx = daftarSiswa.findIndex((item) => item.id === editId);
+        if (idx !== -1) {
+          daftarSiswa[idx] = {
+            ...daftarSiswa[idx],
+            nama,
+            kelas,
+            gender,
+            tgl,
+            bln,
+            thn,
+            usia,
+            jamLahir: hasilAnalisis.jamDigunakan,
+            isJamDefault: hasilAnalisis.isJamDefault,
+            observasiAwal,
+            kodeProfil: hasilAnalisis.kodeProfil,
+            hd: hasilAnalisis.hd,
+            matrix: hasilAnalisis.matrix,
+            diperbaruiPada: new Date().toISOString()
+          };
+          siswaAktifId = daftarSiswa[idx].id;
+        }
+      } else {
+        const siswaBaru = {
+          id: 'siswa_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          nama,
+          kelas,
+          gender,
+          tgl,
+          bln,
+          thn,
+          usia,
+          jamLahir: hasilAnalisis.jamDigunakan,
+          isJamDefault: hasilAnalisis.isJamDefault,
+          observasiAwal,
+          kodeProfil: hasilAnalisis.kodeProfil,
+          hd: hasilAnalisis.hd,
+          matrix: hasilAnalisis.matrix,
+          jurnalList: [],
+          diperbaruiPada: new Date().toISOString()
+        };
+        daftarSiswa.unshift(siswaBaru);
+        siswaAktifId = siswaBaru.id;
+      }
+
+      simpanDataKeStorage();
+      renderDaftarSiswa();
+      tampilkanProfilSiswa(siswaAktifId);
+
+      if (window.innerWidth < 1024) {
+        scrollToSection('hasil-profil-section');
+      }
+    }
+
+    /**
+     * Menampilkan seluruh hasil analisis Human Design + Destiny Matrix siswa aktif.
+     */
+    function tampilkanProfilSiswa(id) {
+      const siswa = daftarSiswa.find((s) => s.id === id);
+      const emptyCard = document.getElementById('empty-result-card');
+      const wrapper = document.getElementById('result-content-wrapper');
+
+      if (!siswa) {
+        siswaAktifId = null;
+        emptyCard.classList.remove('hidden');
+        wrapper.classList.add('hidden');
+        return;
+      }
+
+      siswaAktifId = siswa.id;
+      const arketipeHD = PROFIL_ARKETIPE_SD[siswa.hd.tipeKey] || PROFIL_ARKETIPE_SD['Generator'];
+      const namaBln = NAMA_BULAN[siswa.bln] || '';
+      const infoJam = siswa.isJamDefault
+        ? `Jam ${siswa.jamLahir} (bawaan)`
+        : `Jam ${siswa.jamLahir}`;
+
+      emptyCard.classList.add('hidden');
+      wrapper.classList.remove('hidden');
+      document.getElementById('copy-feedback').classList.add('hidden');
+
+      // 1. Header Identitas Siswa
+      document.getElementById('out-kelas').textContent = siswa.kelas;
+      document.getElementById('out-gender').textContent = siswa.gender || 'Siswa SD';
+      document.getElementById('out-usia').textContent = `Usia ~${siswa.usia} Thn`;
+      document.getElementById('out-kode-profil').textContent = siswa.kodeProfil;
+      document.getElementById('out-nama').textContent = siswa.nama;
+      document.getElementById('out-ttl-info').textContent =
+        `Lahir: ${siswa.tgl} ${namaBln} ${siswa.thn} • ${infoJam}`;
+
+      // 2. Ringkasan Eksekutif Sinergi Human Design + Destiny Matrix
+      const m = siswa.matrix;
+      const ePribadi = DESTINY_MATRIX_22_SD[m.titikA];
+      const eBakat = DESTINY_MATRIX_22_SD[m.titikB];
+      const eInti = DESTINY_MATRIX_22_SD[m.titikTengah];
+
+      const narasiEksekutif =
+        `${siswa.nama} (${siswa.kelas}) memiliki karakter dasar tipe ${arketipeHD.judulTipe} dengan peran belajar ${siswa.hd.profilPeran.nama}. ` +
+        `Dalam peta Destiny Matrix, kepribadian utamanya dipengaruhi ${ePribadi.nama} dan bakat alaminya diperkuat oleh ${eBakat.nama}, ` +
+        `dengan zona nyaman emosional pada ${eInti.nama}. Secara keseluruhan, ananda akan berkembang optimal ketika guru menggunakan strategi ` +
+        `"${arketipeHD.strategiJudul.toLowerCase()}" serta memberi ruang aman sesuai pola belajarnya.`;
+
+      document.getElementById('out-ringkasan-eksekutif').textContent = narasiEksekutif;
+
+      const obsBox = document.getElementById('out-observasi-awal-box');
+      if (siswa.observasiAwal) {
+        obsBox.classList.remove('hidden');
+        document.getElementById('out-observasi-awal-text').textContent = siswa.observasiAwal;
+      } else {
+        obsBox.classList.add('hidden');
+      }
+
+      // 3. Modul Human Design
+      document.getElementById('out-hd-badge-profil').textContent = `Profil ${siswa.hd.profilPeran.kode}`;
+      document.getElementById('out-hd-tipe').textContent = arketipeHD.judulTipe;
+      document.getElementById('out-hd-tipe-desc').textContent = arketipeHD.deskripsiTipe;
+      document.getElementById('out-hd-strategi').textContent = arketipeHD.strategiJudul;
+      document.getElementById('out-hd-strategi-desc').textContent = arketipeHD.strategiIsi;
+      document.getElementById('out-hd-otoritas').textContent = siswa.hd.otoritas.nama;
+      document.getElementById('out-hd-otoritas-desc').textContent = siswa.hd.otoritas.isi;
+      document.getElementById('out-hd-profil-peran').textContent = siswa.hd.profilPeran.nama;
+      document.getElementById('out-hd-profil-desc').textContent = siswa.hd.profilPeran.isi;
+
+      // Render 5 Pusat Energi Utama
+      const centersGrid = document.getElementById('out-hd-centers-grid');
+      centersGrid.innerHTML = '';
+      siswa.hd.pusatEnergi.forEach((pusat) => {
+        const isDef = pusat.status === 'Terdefinisi';
+        const div = document.createElement('div');
+        div.className = `p-2.5 rounded-xl border text-xs ${
+          isDef ? 'bg-teal-50/70 border-teal-200' : 'bg-slate-50 border-slate-200'
+        }`;
+        div.innerHTML = `
+          <div class="flex items-center justify-between gap-1 mb-1">
+            <span class="font-bold text-slate-800 truncate">${escapeHtml(pusat.nama.split(' ')[0])}</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${
+              isDef ? 'bg-teal-700 text-white' : 'bg-slate-200 text-slate-700'
+            }">${escapeHtml(pusat.status)}</span>
+          </div>
+          <p class="text-[11px] text-slate-600 leading-snug">${escapeHtml(pusat.ket)}</p>
+        `;
+        centersGrid.appendChild(div);
+      });
+
+      // 4. Modul Destiny Matrix (SVG Oktagram & 5 Kartu Titik Utama)
+      renderDiagramDestinyMatrix(siswa.matrix);
+      sorotSimpulMatrix('inti');
+      renderKartu5TitikMatrix(siswa.matrix);
+
+      // 5. Gabungan Poin Pedagogis (Human Design + Destiny Matrix)
+      const eTujuan = DESTINY_MATRIX_22_SD[m.titikC];
+      const eRelasi = DESTINY_MATRIX_22_SD[m.titikRelasi];
+
+      const kekuatanGabungan = [
+        ...arketipeHD.kekuatan,
+        `Bakat Alami Matrix (#${m.titikB}): ${eBakat.cahaya}`,
+        `Gaya Belajar Potensial: ${eBakat.gayaBelajar}`
+      ];
+
+      const tantanganGabungan = [
+        ...arketipeHD.tantangan,
+        `Area Bimbingan Pribadi (#${m.titikA}): ${ePribadi.bayangan}`,
+        `Tantangan Perkembangan (#${m.titikC}): ${eTujuan.bayangan}`
+      ];
+
+      const pendekatanGuruGabungan = [
+        ...arketipeHD.pendekatanGuru,
+        `Dukung Zona Nyaman Hati (#${m.titikTengah}): Berikan ruang aman sesuai karakter ${eInti.nama.split('•')[1].trim()} agar anak percaya diri.`,
+        `Bimbingan Pertemanan (#${m.titikRelasi}): Arahkan dinamika sosial kelas selaras dengan ${eRelasi.nama}.`
+      ];
+
+      const saranOrtuGabungan = [
+        ...arketipeHD.saranOrtu,
+        `Kenali Kebutuhan Inti Hati Ananda (#${m.titikTengah}): ${eInti.cahaya}`
+      ];
+
+      isiDaftarPoin('out-kekuatan-list', kekuatanGabungan, 'bg-emerald-500');
+      isiDaftarPoin('out-tantangan-list', tantanganGabungan, 'bg-rose-500');
+      isiDaftarPoin('out-pendekatan-guru-list', pendekatanGuruGabungan, 'bg-teal-600');
+      isiDaftarPoin('out-saran-ortu-list', saranOrtuGabungan, 'bg-amber-500');
+
+      // 6. Render Jurnal Konseling BK
+      renderEntriJurnalSiswa(siswa);
+      renderDaftarSiswa();
+    }
+
+    /**
+     * Memperbarui angka-angka energi pada Diagram SVG Oktagram Destiny Matrix.
+     */
+    function renderDiagramDestinyMatrix(m) {
+      document.getElementById('svg-val-a').textContent = String(m.titikA);
+      document.getElementById('svg-val-b').textContent = String(m.titikB);
+      document.getElementById('svg-val-c').textContent = String(m.titikC);
+      document.getElementById('svg-val-d').textContent = String(m.titikD);
+      document.getElementById('svg-val-center').textContent = String(m.titikTengah);
+      document.getElementById('svg-val-relasi').textContent = String(m.titikRelasi);
+      document.getElementById('svg-val-inner-left').textContent = String(m.dalamKiri);
+      document.getElementById('svg-val-tl').textContent = String(m.sudutTL);
+      document.getElementById('svg-val-tr').textContent = String(m.sudutTR);
+      document.getElementById('svg-val-br').textContent = String(m.sudutBR);
+      document.getElementById('svg-val-bl').textContent = String(m.sudutBL);
+    }
+
+    /**
+     * Menyorot salah satu simpul utama Destiny Matrix pada panel interaktif di samping diagram SVG.
+     */
+    function sorotSimpulMatrix(kunciSimpul) {
+      const siswa = daftarSiswa.find((s) => s.id === siswaAktifId);
+      if (!siswa) return;
+      simpulMatrixAktif = kunciSimpul;
+
+      const m = siswa.matrix;
+      const petaSimpul = {
+        kepribadian: {
+          badge: 'Titik A (Kiri) • Kepribadian Utama',
+          badgeClass: 'bg-teal-100 text-teal-900',
+          angka: m.titikA,
+          peran: 'Menggambarkan watak dasar dan cara anak mengekspresikan dirinya sehari-hari di kelas.'
+        },
+        bakat: {
+          badge: 'Titik B (Atas) • Bakat & Kecerdasan Alami',
+          badgeClass: 'bg-sky-100 text-sky-900',
+          angka: m.titikB,
+          peran: 'Menunjukkan gaya belajar alami, kreativitas, dan talenta bawaan anak sejak lahir.'
+        },
+        tujuan: {
+          badge: 'Titik C (Kanan) • Tujuan & Tugas Belajar',
+          badgeClass: 'bg-indigo-100 text-indigo-900',
+          angka: m.titikC,
+          peran: 'Menunjukkan keterampilan karakter dan misi sosial yang sedang dilatih anak selama masa SD.'
+        },
+        inti: {
+          badge: 'Titik Tengah • Zona Nyaman & Inti Hati',
+          badgeClass: 'bg-amber-100 text-amber-900',
+          angka: m.titikTengah,
+          peran: 'Menunjukkan kondisi emosional yang membuat anak merasa aman, diterima, dan percaya diri.'
+        },
+        relasi: {
+          badge: 'Garis Relasi • Harmoni Sosial & Pertemanan',
+          badgeClass: 'bg-emerald-100 text-emerald-900',
+          angka: m.titikRelasi,
+          peran: 'Menggambarkan cara anak bergaul dengan teman sebaya serta menyikapi perbedaan di kelas.'
+        }
+      };
+
+      const info = petaSimpul[kunciSimpul] || petaSimpul.inti;
+      const energi = DESTINY_MATRIX_22_SD[info.angka] || DESTINY_MATRIX_22_SD[1];
+
+      const badgeEl = document.getElementById('spotlight-badge');
+      badgeEl.className = `text-xs font-bold px-2.5 py-1 rounded-lg ${info.badgeClass}`;
+      badgeEl.textContent = info.badge;
+
+      document.getElementById('spotlight-angka').textContent = `Energi #${info.angka}`;
+      document.getElementById('spotlight-judul').textContent = energi.nama;
+      document.getElementById('spotlight-peran-titik').textContent = info.peran;
+      document.getElementById('spotlight-cahaya').textContent = energi.cahaya;
+      document.getElementById('spotlight-bayangan').textContent = energi.bayangan;
+    }
+
+    /**
+     * Merender 5 kartu rincian titik energi utama Destiny Matrix.
+     */
+    function renderKartu5TitikMatrix(m) {
+      const container = document.getElementById('out-matrix-cards-grid');
+      container.innerHTML = '';
+
+      const daftarKartu = [
+        {
+          kunci: 'kepribadian',
+          label: '1. Energi Kepribadian Utama (Titik A)',
+          angka: m.titikA,
+          warna: 'border-teal-200 bg-teal-50/40',
+          pill: 'bg-teal-700 text-white'
+        },
+        {
+          kunci: 'bakat',
+          label: '2. Energi Bakat & Kecerdasan Alami (Titik B)',
+          angka: m.titikB,
+          warna: 'border-sky-200 bg-sky-50/40',
+          pill: 'bg-sky-600 text-white'
+        },
+        {
+          kunci: 'tujuan',
+          label: '3. Energi Tujuan & Tugas Belajar (Titik C)',
+          angka: m.titikC,
+          warna: 'border-indigo-200 bg-indigo-50/40',
+          pill: 'bg-indigo-700 text-white'
+        },
+        {
+          kunci: 'inti',
+          label: '4. Energi Zona Nyaman & Inti Hati (Center)',
+          angka: m.titikTengah,
+          warna: 'border-amber-200 bg-amber-50/50',
+          pill: 'bg-amber-600 text-white'
+        },
+        {
+          kunci: 'relasi',
+          label: '5. Energi Harmoni Sosial & Pertemanan',
+          angka: m.titikRelasi,
+          warna: 'border-emerald-200 bg-emerald-50/40 md:col-span-2',
+          pill: 'bg-emerald-700 text-white'
+        }
+      ];
+
+      daftarKartu.forEach((item) => {
+        const energi = DESTINY_MATRIX_22_SD[item.angka] || DESTINY_MATRIX_22_SD[1];
+        const card = document.createElement('div');
+        card.className = `p-4 rounded-2xl border ${item.warna} cursor-pointer hover:shadow-sm transition`;
+        card.onclick = () => sorotSimpulMatrix(item.kunci);
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">${escapeHtml(item.label)}</span>
+            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full ${item.pill}">#${item.angka}</span>
+          </div>
+          <h4 class="font-display text-sm font-bold text-slate-900">${escapeHtml(energi.nama)}</h4>
+          <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">
+            <strong class="text-emerald-800">Potensi:</strong> ${escapeHtml(energi.cahaya)}
+          </p>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+            <strong class="text-rose-800">Perlu Bimbingan:</strong> ${escapeHtml(energi.bayangan)}
+          </p>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    /**
+     * Mengatur perpindahan tab dasbor hasil analisis.
+     */
+    function pilihTabDasbor(namaTab) {
+      tabAktifSaatIni = namaTab;
+      const daftarTab = ['semua', 'hd', 'matrix', 'pedagogi', 'jurnal'];
+
+      daftarTab.forEach((t) => {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (!btn) return;
+        if (t === namaTab) {
+          btn.className = 'tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-teal-700 text-white transition';
+        } else {
+          btn.className = 'tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        }
+      });
+
+      const panelHD = document.getElementById('panel-hd');
+      const panelMatrix = document.getElementById('panel-matrix');
+      const panelPedagogi = document.getElementById('panel-pedagogi');
+      const panelJurnal = document.getElementById('panel-jurnal');
+
+      if (namaTab === 'semua') {
+        panelHD.classList.remove('hidden');
+        panelMatrix.classList.remove('hidden');
+        panelPedagogi.classList.remove('hidden');
+        panelJurnal.classList.remove('hidden');
+      } else {
+        panelHD.classList.toggle('hidden', namaTab !== 'hd');
+        panelMatrix.classList.toggle('hidden', namaTab !== 'matrix');
+        panelPedagogi.classList.toggle('hidden', namaTab !== 'pedagogi');
+        panelJurnal.classList.toggle('hidden', namaTab !== 'jurnal');
+      }
+    }
+
+    /**
+     * Helper untuk merender daftar bullet point pedagogis.
+     */
+    function isiDaftarPoin(elementId, items, dotClass) {
+      const ul = document.getElementById(elementId);
+      if (!ul) return;
+      ul.innerHTML = '';
+
+      items.forEach((teks) => {
+        const li = document.createElement('li');
+        li.className = 'flex items-start gap-2.5 leading-relaxed';
+
+        const dot = document.createElement('span');
+        dot.className = `w-2 h-2 rounded-full ${dotClass} mt-2 shrink-0`;
+
+        const span = document.createElement('span');
+        span.textContent = teks;
+
+        li.appendChild(dot);
+        li.appendChild(span);
+        ul.appendChild(li);
+      });
+    }
+
+    /**
+     * Menambahkan entri baru ke Jurnal Konseling BK siswa aktif.
+     */
+    function tambahEntriJurnalBK() {
+      if (!siswaAktifId) return;
+      const idx = daftarSiswa.findIndex((s) => s.id === siswaAktifId);
+      if (idx === -1) return;
+
+      const tanggal = document.getElementById('jurnal-tanggal').value || new Date().toISOString().split('T')[0];
+      const topik = document.getElementById('jurnal-topik').value.trim();
+      const isi = document.getElementById('jurnal-isi').value.trim();
+      const feedback = document.getElementById('jurnal-feedback');
+
+      if (!topik && !isi) {
+        feedback.textContent = 'Mohon isi topik atau catatan observasi terlebih dahulu.';
+        return;
+      }
+
+      if (!Array.isArray(daftarSiswa[idx].jurnalList)) {
+        daftarSiswa[idx].jurnalList = [];
+      }
+
+      daftarSiswa[idx].jurnalList.unshift({
+        id: 'jurnal_' + Date.now(),
+        tanggal,
+        topik: topik || 'Observasi Perkembangan Siswa',
+        isi: isi || '(Tidak ada detail tambahan)'
+      });
+
+      simpanDataKeStorage();
+      document.getElementById('jurnal-topik').value = '';
+      document.getElementById('jurnal-isi').value = '';
+      feedback.textContent = 'Catatan jurnal BK berhasil ditambahkan ✓';
+
+      renderEntriJurnalSiswa(daftarSiswa[idx]);
+      renderDaftarSiswa();
+    }
+
+    /**
+     * Menghapus satu entri jurnal BK siswa aktif.
+     */
+    function hapusEntriJurnalBK(jurnalId) {
+      if (!siswaAktifId) return;
+      const idx = daftarSiswa.findIndex((s) => s.id === siswaAktifId);
+      if (idx === -1) return;
+
+      daftarSiswa[idx].jurnalList = (daftarSiswa[idx].jurnalList || []).filter((j) => j.id !== jurnalId);
+      simpanDataKeStorage();
+      renderEntriJurnalSiswa(daftarSiswa[idx]);
+      renderDaftarSiswa();
+    }
+
+    /**
+     * Merender daftar riwayat entri jurnal konseling BK untuk siswa aktif.
+     */
+    function renderEntriJurnalSiswa(siswa) {
+      const container = document.getElementById('daftar-entri-jurnal');
+      const countBadge = document.getElementById('out-jurnal-count');
+      const list = Array.isArray(siswa.jurnalList) ? siswa.jurnalList : [];
+
+      countBadge.textContent = `${list.length} Catatan`;
+      container.innerHTML = '';
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="p-4 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-center text-xs text-slate-500">
+            Belum ada riwayat catatan jurnal konseling untuk ${escapeHtml(siswa.nama)}.
+          </div>
+        `;
+        return;
+      }
+
+      list.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'p-3.5 rounded-xl bg-white border border-slate-200 flex items-start justify-between gap-3';
+        card.innerHTML = `
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-teal-50 text-teal-800">${escapeHtml(item.tanggal)}</span>
+              <span class="text-xs font-bold text-slate-900">${escapeHtml(item.topik)}</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(item.isi)}</p>
+          </div>
+          <button
+            type="button"
+            onclick="hapusEntriJurnalBK('${item.id}')"
+            class="text-xs text-rose-600 hover:text-rose-800 font-semibold shrink-0 no-print"
+            title="Hapus catatan"
+          >
+            Hapus
+          </button>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    /**
+     * Memuat data siswa ke form untuk diperbarui.
+     */
+    function muatSiswaKeForm(id) {
+      const siswa = daftarSiswa.find((s) => s.id === id);
+      if (!siswa) return;
+
+      tampilkanErrorForm('');
+      document.getElementById('edit-siswa-id').value = siswa.id;
+      document.getElementById('nama-siswa').value = siswa.nama;
+      document.getElementById('kelas-siswa').value = siswa.kelas;
+      document.getElementById('gender-siswa').value = siswa.gender || 'Perempuan';
+      document.getElementById('tgl-lahir').value = String(siswa.tgl);
+      document.getElementById('bln-lahir').value = String(siswa.bln);
+      document.getElementById('thn-lahir').value = String(siswa.thn);
+      document.getElementById('jam-lahir').value = siswa.jamLahir || '12:00';
+      document.getElementById('observasi-awal').value = siswa.observasiAwal || '';
+      document.getElementById('submit-btn-text').textContent = 'Perbarui Profil & Matriks';
+
+      tampilkanProfilSiswa(siswa.id);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * Menghapus profil siswa dari arsip.
+     */
+    function hapusSiswa(id) {
+      daftarSiswa = daftarSiswa.filter((s) => s.id !== id);
+      simpanDataKeStorage();
+
+      if (siswaAktifId === id) {
+        if (daftarSiswa.length > 0) {
+          tampilkanProfilSiswa(daftarSiswa[0].id);
+        } else {
+          tampilkanProfilSiswa(null);
+        }
+      } else {
+        renderDaftarSiswa();
+      }
+    }
+
+    /**
+     * Mereset formulir ke keadaan awal.
+     */
+    function resetFormSiswa() {
+      tampilkanErrorForm('');
+      document.getElementById('edit-siswa-id').value = '';
+      document.getElementById('form-profil-siswa').reset();
+      document.getElementById('jam-lahir').value = '12:00';
+      document.getElementById('submit-btn-text').textContent = 'Analisis Karakter & Matriks';
+    }
+
+    /**
+     * Mengisi contoh data siswa SD untuk demonstrasi instan.
+     */
+    function isiContohSiswa() {
+      const contohList = [
+        {
+          nama: 'Aisyah Putri Maharani',
+          kelas: 'Kelas 3 SD',
+          gender: 'Perempuan',
+          tgl: 14,
+          bln: 5,
+          thn: 2017,
+          jam: '08:30',
+          obs: 'Sangat antusias saat kegiatan menggambar dan bercerita, namun mudah gelisah jika menunggu giliran terlalu lama.'
+        },
+        {
+          nama: 'Raka Pratama Wijaya',
+          kelas: 'Kelas 5 SD',
+          gender: 'Laki-laki',
+          tgl: 22,
+          bln: 9,
+          thn: 2015,
+          jam: '12:00',
+          obs: 'Cepat memahami konsep logika dan senang membantu teman yang kesulitan, tetapi sensitif jika ditegur di depan kelas.'
+        },
+        {
+          nama: 'Nadia Kirana Azzahra',
+          kelas: 'Kelas 1 SD',
+          gender: 'Perempuan',
+          tgl: 8,
+          bln: 2,
+          thn: 2019,
+          jam: '10:15',
+          obs: 'Ramah dan sopan, masih beradaptasi dengan suasana kelas yang ramai saat jam istirahat.'
+        }
+      ];
+
+      const pilihan = contohList[daftarSiswa.length % contohList.length];
+
+      tampilkanErrorForm('');
+      document.getElementById('edit-siswa-id').value = '';
+      document.getElementById('nama-siswa').value = pilihan.nama;
+      document.getElementById('kelas-siswa').value = pilihan.kelas;
+      document.getElementById('gender-siswa').value = pilihan.gender;
+      document.getElementById('tgl-lahir').value = String(pilihan.tgl);
+      document.getElementById('bln-lahir').value = String(pilihan.bln);
+      document.getElementById('thn-lahir').value = String(pilihan.thn);
+      document.getElementById('jam-lahir').value = pilihan.jam;
+      document.getElementById('observasi-awal').value = pilihan.obs;
+      document.getElementById('submit-btn-text').textContent = 'Analisis Karakter & Matriks';
+    }
+
+    /**
+     * Merender arsip daftar siswa sesuai filter pencarian, kelas, dan tipe Human Design.
+     */
+    function renderDaftarSiswa() {
+      perbaruiBadgeJumlah();
+
+      const container = document.getElementById('daftar-siswa-container');
+      const kataKunci = (document.getElementById('filter-cari-nama').value || '').trim().toLowerCase();
+      const filterKelas = document.getElementById('filter-kelas').value;
+      const filterTipe = document.getElementById('filter-tipe').value;
+
+      const hasilFilter = daftarSiswa.filter((siswa) => {
+        const tipeKey = siswa.hd ? siswa.hd.tipeKey : '';
+        const cocokNama = !kataKunci || siswa.nama.toLowerCase().includes(kataKunci);
+        const cocokKelas = filterKelas === 'ALL' || siswa.kelas === filterKelas;
+        const cocokTipe = filterTipe === 'ALL' || tipeKey === filterTipe;
+        return cocokNama && cocokKelas && cocokTipe;
+      });
+
+      container.innerHTML = '';
+
+      if (hasilFilter.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full py-8 px-4 text-center rounded-2xl bg-slate-50 border border-slate-200">
+            <p class="text-sm font-semibold text-slate-700">
+              ${daftarSiswa.length === 0
+                ? 'Belum ada profil siswa yang tersimpan di arsip.'
+                : 'Tidak ada siswa yang sesuai dengan kriteria pencarian/filter.'}
+            </p>
+            <p class="text-xs text-slate-500 mt-1">
+              ${daftarSiswa.length === 0
+                ? 'Gunakan formulir di atas untuk memetakan profil Human Design & Destiny Matrix siswa.'
+                : 'Ubah kata kunci pencarian atau pilih "Semua Kelas SD" / "Semua Tipe Human Design".'}
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      hasilFilter.forEach((siswa) => {
+        const arketipe = PROFIL_ARKETIPE_SD[siswa.hd.tipeKey] || PROFIL_ARKETIPE_SD['Generator'];
+        const isAktif = siswa.id === siswaAktifId;
+        const namaBln = NAMA_BULAN[siswa.bln] || '';
+        const jumlahJurnal = Array.isArray(siswa.jurnalList) ? siswa.jurnalList.length : 0;
+
+        const card = document.createElement('div');
+        card.className = `rounded-2xl border p-4 transition flex flex-col justify-between gap-3 ${
+          isAktif
+            ? 'bg-teal-50/50 border-teal-500 ring-1 ring-teal-500'
+            : 'bg-white border-slate-200 hover:border-teal-300'
+        }`;
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700">${escapeHtml(siswa.kelas)}</span>
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-lg bg-teal-50 text-teal-800 border border-teal-100">${escapeHtml(arketipe.labelPendek)}</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-100">Inti #${siswa.matrix.titikTengah}</span>
+              </div>
+            </div>
+            <h4 class="font-display text-base font-bold text-slate-900">${escapeHtml(siswa.nama)}</h4>
+            <p class="text-xs text-slate-500 mt-0.5">${siswa.tgl} ${escapeHtml(namaBln)} ${siswa.thn} • ${escapeHtml(siswa.kodeProfil)}</p>
+            <p class="text-xs text-slate-600 mt-2">
+              Jurnal Konseling BK: <strong>${jumlahJurnal} catatan</strong>
+            </p>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100">
+            <button
+              type="button"
+              onclick="tampilkanProfilSiswa('${siswa.id}')"
+              class="px-3 py-1.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition"
+            >
+              Buka Dasbor
+            </button>
+            <div class="flex items-center gap-1.5">
+              <button
+                type="button"
+                onclick="muatSiswaKeForm('${siswa.id}')"
+                class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition"
+              >
+                Edit
+              </button>
+              <button
+                type="button"
+                onclick="hapusSiswa('${siswa.id}')"
+                class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition"
+              >
+                Hapus
+              </button>
+            </div>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    /**
+     * Menyalin pesan pola asuh suportif yang siap dikirim ke WhatsApp Orang Tua.
+     */
+    function salinPesanOrangTuaWA() {
+      const siswa = daftarSiswa.find((s) => s.id === siswaAktifId);
+      if (!siswa) return;
+
+      const arketipeHD = PROFIL_ARKETIPE_SD[siswa.hd.tipeKey] || PROFIL_ARKETIPE_SD['Generator'];
+      const eInti = DESTINY_MATRIX_22_SD[siswa.matrix.titikTengah];
+      const eBakat = DESTINY_MATRIX_22_SD[siswa.matrix.titikB];
+
+      const pesanWA = [
+        `Assalamu'alaikum / Salam hangat Ayah & Bunda dari ananda *${siswa.nama}* (${siswa.kelas}).`,
+        ``,
+        `Melalui pemetaan gaya belajar & potensi karakter di layanan Bimbingan Konseling sekolah, ananda memiliki kecenderungan karakter *${arketipeHD.judulTipe}* dengan kekuatan alami di bidang *${eBakat.nama.split('•')[1].trim()}*.`,
+        ``,
+        `*Tips Pendampingan Hangat di Rumah:*`,
+        ...arketipeHD.saranOrtu.map((s) => `• ${s}`),
+        `• Kebutuhan Inti Hati Ananda: ${eInti.cahaya}`,
+        ``,
+        `Semoga catatan kecil ini bermanfaat untuk mendampingi ananda belajar dengan gembira di rumah. Terima kasih atas kerja sama Ayah & Bunda.`
+      ].join('\n');
+
+      salinKeClipboard(pesanWA, 'Pesan pola asuh untuk Orang Tua (siap kirim WA) berhasil disalin!');
+    }
+
+    /**
+     * Menyalin ringkasan lengkap laporan profil BK siswa.
+     */
+    function salinLaporanLengkap() {
+      const siswa = daftarSiswa.find((s) => s.id === siswaAktifId);
+      if (!siswa) return;
+
+      const arketipeHD = PROFIL_ARKETIPE_SD[siswa.hd.tipeKey] || PROFIL_ARKETIPE_SD['Generator'];
+      const m = siswa.matrix;
+      const namaBln = NAMA_BULAN[siswa.bln] || '';
+
+      const laporan = [
+        `LAPORAN PROFIL KARAKTER SISWA — BK PINTAR SD`,
+        `=======================================================`,
+        `Nama Siswa : ${siswa.nama} (${siswa.gender})`,
+        `Kelas      : ${siswa.kelas} (~${siswa.usia} Tahun)`,
+        `Tgl Lahir  : ${siswa.tgl} ${namaBln} ${siswa.thn} | Jam: ${siswa.jamLahir}`,
+        `Kode Peta  : ${siswa.kodeProfil}`,
+        ``,
+        `[1] RINGKASAN EKSEKUTIF`,
+        document.getElementById('out-ringkasan-eksekutif').textContent,
+        ``,
+        `[2] HUMAN DESIGN ANAK`,
+        `- Tipe Energi  : ${arketipeHD.judulTipe}`,
+        `- Strategi     : ${arketipeHD.strategiJudul} — ${arketipeHD.strategiIsi}`,
+        `- Otoritas     : ${siswa.hd.otoritas.nama}`,
+        `- Profil Peran : ${siswa.hd.profilPeran.nama}`,
+        ``,
+        `[3] DESTINY MATRIX (MATRIKS POTENSI 22 ENERGI)`,
+        `- Kepribadian Utama (A) : #${m.titikA} (${DESTINY_MATRIX_22_SD[m.titikA].nama})`,
+        `- Bakat Alami (B)       : #${m.titikB} (${DESTINY_MATRIX_22_SD[m.titikB].nama})`,
+        `- Tugas Belajar (C)     : #${m.titikC} (${DESTINY_MATRIX_22_SD[m.titikC].nama})`,
+        `- Inti Hati (Tengah)    : #${m.titikTengah} (${DESTINY_MATRIX_22_SD[m.titikTengah].nama})`,
+        `- Harmoni Sosial        : #${m.titikRelasi} (${DESTINY_MATRIX_22_SD[m.titikRelasi].nama})`,
+        ``,
+        `[4] STRATEGI PENDEKATAN GURU DI KELAS`,
+        ...arketipeHD.pendekatanGuru.map((p) => `- ${p}`),
+        ``,
+        `Catatan Etika: Kompas reflektif & empati pedagogis guru, bukan diagnosis medis/psikologis.`
+      ].join('\n');
+
+      salinKeClipboard(laporan, 'Ringkasan lengkap profil Human Design & Destiny Matrix berhasil disalin!');
+    }
+
+    /**
+     * Utilitas salin teks ke clipboard menggunakan execCommand agar kompatibel di iframe.
+     */
+    function salinKeClipboard(teks, pesanSukses) {
+      const textareaTmp = document.createElement('textarea');
+      textareaTmp.value = teks;
+      textareaTmp.setAttribute('readonly', '');
+      textareaTmp.style.position = 'fixed';
+      textareaTmp.style.left = '-9999px';
+      document.body.appendChild(textareaTmp);
+      textareaTmp.select();
+
+      try {
+        document.execCommand('copy');
+        const feedback = document.getElementById('copy-feedback');
+        feedback.textContent = pesanSukses;
+        feedback.classList.remove('hidden');
+      } catch (err) {
+        console.error('Gagal menyalin teks:', err);
+      } finally {
+        document.body.removeChild(textareaTmp);
+      }
+    }
+
+    /**
+     * Menggulir halus ke elemen tertentu.
+     */
+    function scrollToSection(sectionId) {
+      const el = document.getElementById(sectionId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /**
+     * Escape karakter HTML untuk keamanan rendering.
+     */
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /**
+     * Inisialisasi aplikasi saat halaman siap.
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      initDropdownTanggalTahun();
+      muatDataDariStorage();
+      renderDaftarSiswa();
+
+      if (daftarSiswa.length > 0) {
+        tampilkanProfilSiswa(daftarSiswa[0].id);
+      }
+    });
+  </script>
+</body>
+</html>
