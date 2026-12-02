@@ -4,6 +4,7 @@ import { Cloud, Compass, Copy, Info, LogIn, LogOut, Printer, Upload } from 'luci
 import { CounselingJournalPanel } from './components/CounselingJournalPanel';
 import { DestinyMatrixPanel } from './components/DestinyMatrixPanel';
 import { HumanDesignPanel } from './components/HumanDesignPanel';
+import { IronManAssistant } from './components/IronManAssistant';
 import { PedagogyPanel } from './components/PedagogyPanel';
 import { StudentArchiveSection } from './components/StudentArchiveSection';
 import { StudentForm } from './components/StudentForm';
@@ -1023,6 +1024,10 @@ export default function App() {
           </p>
         </div>
       </footer>
+      <IronManAssistant
+        activeStudent={activeStudent}
+        selectedMatrixNode={selectedMatrixNode}
+      />
     </div>
   );
 }
