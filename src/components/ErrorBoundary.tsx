@@ -28,21 +28,21 @@ export class ErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
-          <div className="max-w-lg w-full bg-white rounded-xl border border-rose-200 p-6 space-y-4">
-            <h1 className="font-display text-lg font-bold text-slate-900">
+        <div className="min-h-screen bg-[#060b14] flex items-center justify-center p-6 text-slate-100">
+          <div className="max-w-lg w-full hud-panel rounded-xl border border-rose-500/40 p-6 space-y-4">
+            <h1 className="font-display text-lg font-bold text-slate-100">
               Kendala Sinkronisasi Layanan
             </h1>
-            <p className="text-sm text-slate-600 leading-relaxed">
+            <p className="text-sm text-slate-300 leading-relaxed">
               Aplikasi mengalami gangguan saat memproses data. Silakan muat ulang halaman untuk melanjutkan.
             </p>
-            <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs font-mono text-slate-700 break-all">
+            <div className="p-3 rounded-lg bg-[#060b14] border border-slate-700 text-xs font-mono text-rose-300 break-all">
               {this.state.message}
             </div>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="px-4 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold transition-colors"
+              className="px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-sm font-bold transition-colors"
             >
               Muat Ulang Aplikasi
             </button>
